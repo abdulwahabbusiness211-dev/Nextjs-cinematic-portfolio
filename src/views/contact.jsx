@@ -59,12 +59,18 @@ export default function ContactPage() {
         setStatus("error");
         setErrorMsg(data.error || "Too many messages today. Try again tomorrow.");
       } else {
+        const subject = encodeURIComponent("Portfolio enquiry from " + form.name);
+        const body = encodeURIComponent("Name: " + form.name + "\nReply email: " + form.contact + "\n\nMessage:\n" + form.reason);
         setStatus("error");
-        setErrorMsg("Something went wrong. Please try again.");
+        setErrorMsg("The website email service is not configured. You can send your message directly by email.");
+        window.location.href = `mailto:abdulwahabbusiness211@gmail.com?subject=${subject}&body=${body}`;
       }
     } catch {
+      const subject = encodeURIComponent("Portfolio enquiry from " + form.name);
+      const body = encodeURIComponent("Name: " + form.name + "\nReply email: " + form.contact + "\n\nMessage:\n" + form.reason);
       setStatus("error");
-      setErrorMsg("Something went wrong. Please try again.");
+      setErrorMsg("The website email service could not be reached. Your email app can send this message instead.");
+      window.location.href = `mailto:abdulwahabbusiness211@gmail.com?subject=${subject}&body=${body}`;
     }
   };
 
