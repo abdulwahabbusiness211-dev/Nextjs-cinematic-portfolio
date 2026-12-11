@@ -5,6 +5,33 @@ import Link from "next/link";
 import gsap from "gsap";
 import PageShell from "../../../components/PageShell";
 
+const LOCAL_PROJECTS = {
+  "cdao-2027": {
+    id: "cdao-2027", title: "CDAO–2027", category: "Digital Platform",
+    description: "A digital artifact olympiad platform concept for CASPAM / BZU Multan, connecting real-world problems, mathematical models, software and measurable impact.",
+    tech: "Next.js, Vercel, Product Design", image_url: "/cdao-cover.svg",
+    link: "https://cdao-2027.vercel.app", year: "2026"
+  },
+  "velora": {
+    id: "velora", title: "VELORA", category: "Website Concept",
+    description: "A luxury restaurant website concept with an obsidian visual identity, editorial presentation, rich menu structure and cinematic interactions.",
+    tech: "Next.js, React, Motion Design", image_url: "/velora-cover.svg",
+    link: "https://velora-restaurant-3nin6njd4-abdulwahabbusiness211-3898.vercel.app", year: "2026"
+  },
+  "summit-roofing": {
+    id: "summit-roofing", title: "Summit Roofing", category: "Website Concept",
+    description: "A service-business website concept focused on clear messaging, trust and a premium presentation. The source repository is available to explore.",
+    tech: "Web Design, Responsive UI", image_url: "/summit-cover.svg",
+    link: "https://github.com/abdulwahabbusiness211-dev/summit-roofing", year: "2026"
+  },
+  "portfolio": {
+    id: "portfolio", title: "Personal Portfolio", category: "Creative Development",
+    description: "An evolving portfolio exploring cinematic presentation, interaction design and digital storytelling.",
+    tech: "Next.js, GSAP, Framer Motion", image_url: "/portfolio-cover.svg",
+    link: "https://abdul-wahab-portfolio-xi.vercel.app", year: "2026"
+  }
+};
+
 function safeUrl(url) {
   if (!url) return url;
   return /^https?:\/\//i.test(url) ? url : `https://${url}`;
@@ -20,7 +47,7 @@ export default function ProjectPage() {
   useEffect(() => {
     fetch(`/api/works/${id}`)
       .then((r) => {
-        if (r.status === 404) { setNotFound(true); setLoading(false); return null; }
+        if (r.status === 404) { const fallback = LOCAL_PROJECTS[id]; if (fallback) setProject(fallback); else setNotFound(true); setLoading(false); return null; }
         return r.json();
       })
       .then((data) => {
@@ -32,7 +59,7 @@ export default function ProjectPage() {
           setLoading(false);
         }
       })
-      .catch(() => { setNotFound(true); setLoading(false); });
+      .catch(() => { const fallback = LOCAL_PROJECTS[id]; if (fallback) setProject(fallback); else setNotFound(true); setLoading(false); });
   }, [id]);
 
   useEffect(() => {
