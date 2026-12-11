@@ -23,7 +23,7 @@ export const metadata = {
 
   title: {
     default: "Abdul Wahab — Student & Digital Creator",
-    template: "%s — Abdul Wahab",
+    template: "%s",
   },
   description:
     "Abdul Wahab is a student and independent digital creator from Pakistan, learning through web development and real digital projects.",
