@@ -4,14 +4,10 @@ import Navbar from "../../components/Navbar";
 import ProjectsPage from "../../views/projects";
 
 export const metadata = {
-  title:       "Projects — Case Studies & Client Work by Sarang",
-  description: "Explore detailed case studies of Sarang's freelance projects — website development, video editing, and design work with client testimonials and tech breakdowns.",
-  keywords:    ["portfolio projects", "case studies", "freelance work", "client projects"],
-  alternates:  { canonical: "https://sarang-space.site/projects" },
-  openGraph: {
-    title: "Projects — Sarang | Case Studies & Client Work",
-    description: "Detailed case studies of web development, video editing, and design projects by Sarang.",
-  },
+  title: "Projects — Abdul Wahab",
+  description: "Selected digital projects and website concepts by Abdul Wahab, including CDAO–2027, VELORA and Summit Roofing.",
+  alternates: { canonical: "https://abdul-wahab-cinematic-portfolio-abdulwahabbusiness211-3898.vercel.app/projects" },
+  openGraph: { title: "Projects — Abdul Wahab", description: "Selected digital projects and website concepts by Abdul Wahab, including CDAO–2027, VELORA and Summit Roofing." },
 };
 
 export default function Page() {
