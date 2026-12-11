@@ -231,6 +231,13 @@ function ProjectShowcase({ items, startIdx, onClose }) {
   );
 }
 
+const PROJECT_FALLBACK = [
+  { id: "cdao-2027", image: "/cdao-cover.svg", text: "CDAO–2027", category: "Website", description: "A digital artifact olympiad platform concept connecting real-world problems, mathematical models, software and measurable impact. Built for CASPAM / BZU Multan.", tech: "Next.js · Vercel · Product Design", link: "https://cdao-2027.vercel.app" },
+  { id: "velora", image: "/velora-cover.svg", text: "VELORA", category: "Website", description: "An Obsidian Luxury restaurant website concept with an editorial visual system, rich menu presentation and cinematic interactions.", tech: "Next.js · React · Motion Design", link: "https://velora-restaurant-3nin6njd4-abdulwahabbusiness211-3898.vercel.app" },
+  { id: "summit-roofing", image: "/summit-cover.svg", text: "Summit Roofing", category: "Website", description: "A premium service-business website concept focused on trust, clear conversion paths and a strong local brand presentation.", tech: "Web Design · Responsive UI · Vercel", link: "https://github.com/abdulwahabbusiness211-dev/summit-roofing" },
+  { id: "portfolio", image: "/portfolio-cover.svg", text: "Personal Portfolio", category: "Website", description: "An evolving personal portfolio exploring cinematic presentation, interaction design and digital storytelling.", tech: "Next.js · GSAP · Framer Motion", link: "https://abdul-wahab-portfolio-xi.vercel.app" }
+];
+
 /* ═══════════════════════════════════════════════
    MAIN PROJECTS PAGE — CircularGallery + Showcase
    ═══════════════════════════════════════════════ */
@@ -278,11 +285,11 @@ export default function ProjectsPage() {
           }));
           setAllFull(mapped);
         } else {
-          setAllFull([]);
+          setAllFull(PROJECT_FALLBACK);
         }
       })
       .catch(() => {
-        setAllFull([]);
+        setAllFull(PROJECT_FALLBACK);
       });
   }, []);
 
