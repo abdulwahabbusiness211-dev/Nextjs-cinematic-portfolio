@@ -43,8 +43,8 @@ export default function AboutPage() {
       {/* Background image */}
       <div className="ap-img absolute inset-0 z-0 opacity-20">
         <Image
-          src="/photo/about me.webp"
-          alt="Sarang"
+          src="/aw-avatar.svg"
+          alt="Abdul Wahab monogram"
           fill
           className="object-cover object-center filter blur-md"
           priority
@@ -69,11 +69,11 @@ export default function AboutPage() {
 
         <div className="ap-card flex justify-center my-6">
           <ProfileCard
-            name="Sarang"
-            title="Creative Developer & Designer"
-            handle="sarang"
-            avatarUrl="/photo/Sarang.png"
-            miniAvatarUrl="/photo/Sarang.png"
+            name="Abdul Wahab"
+            title="Student · Digital Creator"
+            handle="abdulwahab"
+            avatarUrl="/aw-avatar.svg"
+            miniAvatarUrl="/aw-avatar.svg"
             showUserInfo={true}
             enableTilt={false}
             enableMobileTilt={false}
@@ -93,7 +93,7 @@ export default function AboutPage() {
           rel="noopener noreferrer"
           className="ap-bio self-start inline-flex items-center gap-2 px-5 py-2.5 border border-[#ff6b1a]/30 text-[#ff6b1a] text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-[#ff6b1a] hover:text-black transition-colors duration-300 mb-7"
         >
-          View Resume
+          Email Me
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
         </a>
 
@@ -141,11 +141,11 @@ export default function AboutPage() {
           {/* Left: Interactive Studio Card (Sticky) */}
           <div className="ap-card flex justify-center items-start sticky top-[15vh]">
             <ProfileCard
-              name="Sarang"
-              title="Creative Developer & Designer"
-              handle="sarang"
-              avatarUrl="/photo/Sarang.png"
-              miniAvatarUrl="/photo/Sarang.png"
+              name="Abdul Wahab"
+              title="Student · Digital Creator"
+              handle="abdulwahab"
+              avatarUrl="/aw-avatar.svg"
+              miniAvatarUrl="/aw-avatar.svg"
               showUserInfo={true}
               enableTilt={true}
               enableMobileTilt={false}
@@ -173,7 +173,7 @@ export default function AboutPage() {
             <a href={RESUME_URL} target="_blank" rel="noopener noreferrer"
               className="ap-bio inline-flex items-center gap-2 px-6 py-3 border border-[#ff6b1a]/30 text-[#ff6b1a] text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-[#ff6b1a] hover:text-black transition-colors duration-300"
             >
-              View Resume
+              Email Me
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
             </a>
           </div>
