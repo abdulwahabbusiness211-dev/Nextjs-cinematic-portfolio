@@ -1,5 +1,34 @@
 import { NextResponse } from 'next/server';
-import { jwtVerify } from 'jose';
+async function verifyAdminToken(token, secretValue) {
+  if (!token || !secretValue) return false;
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return false;
+    const decode = (value) => {
+      const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+      return atob(normalized + '='.repeat((4 - normalized.length % 4) % 4));
+    };
+    const signature = Uint8Array.from(decode(parts[2]), (char) => char.charCodeAt(0));
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secretValue),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['verify']
+    );
+    const valid = await crypto.subtle.verify(
+      'HMAC',
+      key,
+      signature,
+      new TextEncoder().encode(parts[0] + '.' + parts[1])
+    );
+    if (!valid) return false;
+    const payload = JSON.parse(decode(parts[1]));
+    return payload.admin === true && typeof payload.exp === 'number' && payload.exp * 1000 > Date.now();
+  } catch {
+    return false;
+  }
+}
 
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
@@ -10,7 +39,8 @@ export async function middleware(request) {
     if (!token) return NextResponse.redirect(new URL('/admin/login', request.url));
     try {
       const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-      await jwtVerify(token, secret);
+      const valid = await verifyAdminToken(token, process.env.JWT_SECRET || '');
+      if (!valid) throw new Error('Invalid admin token');
     } catch {
       const res = NextResponse.redirect(new URL('/admin/login', request.url));
       res.cookies.delete('admin_token');
