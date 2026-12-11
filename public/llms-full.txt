@@ -1,122 +1,36 @@
-# Sarang — Portfolio Designer, Website Developer, Video Editor & Photo Editor (Full Details)
+# Abdul Wahab — Student, Digital Creator & Web Developer
 
-> Full machine-readable profile of Sarang — a freelance portfolio designer, website developer, video editor, and photo editor from India.
+> A student and independent digital creator from Pakistan who learns by building websites, digital concepts and automation workflows.
 
 ## Identity
+- Name: Abdul Wahab
+- Location: Pakistan
+- Current role: Student and independent digital creator
+- Website: https://abdul-wahab-cinematic-portfolio-abdulwahabbusiness211-3898.vercel.app
+- Email: abdulwahabbusiness211@gmail.com
+- GitHub: https://github.com/abdulwahabbusiness211-dev
 
-- Name: Sarang
-- Age: 19
-- Location: India
-- Education: Currently studying Cybersecurity
-- Title: Creative Developer & Digital Experience Designer
-- Website: https://sarang-space.site
-- Email: sarangwalle@gmail.com
-- GitHub: https://github.com/Saarangggg
+## Profile
+Abdul Wahab is interested in web development, digital product thinking, creative technology and AI-assisted workflows. His portfolio is a growing collection of independent builds, prototypes and concepts. Project descriptions distinguish live websites from concepts and source repositories.
 
-## Professional Summary
+## Selected Projects
+1. **CDAO–2027** — A digital artifact olympiad platform for CASPAM / BZU Multan, built around real-world problems, mathematical models, software and measurable impact. Website: https://cdao-2027.vercel.app
+2. **VELORA** — A luxury restaurant website concept with an editorial visual system and cinematic interactions. Website: https://velora-restaurant-3nin6njd4-abdulwahabbusiness211-3898.vercel.app
+3. **Summit Roofing** — A service-business website concept focused on trust, clear messaging and conversion. Source: https://github.com/abdulwahabbusiness211-dev/summit-roofing
+4. **Personal Portfolio** — An evolving portfolio exploring cinematic presentation, interaction design and digital storytelling. Website: https://abdul-wahab-portfolio-xi.vercel.app
 
-Sarang is a multi-disciplinary creative developer who combines web development, video editing, and visual design to create immersive digital experiences. With a focus on cinematic aesthetics, smooth animations, and storytelling through technology, he delivers premium digital products that feel alive and memorable. He is currently studying Cybersecurity, adding a strong technical security foundation to his creative work.
-
-## Core Philosophy
-
-"Development is not just about making something work — it's about creating a feeling through motion, atmosphere, detail, and the overall experience people get when they interact with it."
-
-## Detailed Services
-
-### 1. Creative Web Development
-- Custom portfolio websites with cinematic scroll experiences
-- Interactive landing pages with GSAP animations and Three.js 3D elements
-- Shopify e-commerce stores with custom Liquid themes
-- Full-stack web applications with Next.js, Node.js, and databases
-- WebGL-powered immersive experiences
-- Responsive, mobile-first design implementation
-
-### 2. Motion Design & Video Editing
-- Cinematic trailers and promotional videos
-- Social media reels and short-form content
-- Motion graphics and animated titles
-- Color grading and visual effects
-- Brand video packages
-
-### 3. UI/UX & Visual Design
-- Modern, minimal interface design in Figma
-- Brand identity and logo design
-- Poster and print design
-- Photo editing and retouching
-- Creative visual concepts and mood boards
-
-### 4. Mobile App Development
-- Cross-platform apps with Flutter/Dart
-- Job management applications
-- Billing and POS applications
-- Native mobile UI/UX implementation
-
-## Complete Technical Stack
-
-### Frontend
-- React 19, Next.js (App Router)
-- JavaScript (ES2024+), TypeScript
-- GSAP (GreenSock Animation Platform)
-- Three.js, React Three Fiber, WebGL
-- Tailwind CSS 4, CSS3, HTML5
-- Framer Motion
-
-### Backend
-- Node.js, Express.js
-- Python, PHP, Go, Rust
-- Java, C++, Swift, Kotlin
-
-### Database & Infrastructure
-- PostgreSQL, MySQL, MongoDB, Redis
-- Supabase, Vercel, Netlify
-- Docker, Git
-
-### Design & Creative
-- Figma, Adobe Photoshop, Adobe Illustrator
-- Adobe After Effects, Adobe Premiere Pro
-- DaVinci Resolve, CapCut
-- Adobe Lightroom
-
-### Security (Education)
-- Currently studying Cybersecurity at university level
-- Familiar with web application security, network security, secure coding practices
-
-## Portfolio Statistics
-- Websites completed: 6+
-- Videos edited: 75+
-- Photo edits & visual concepts: 500+
-- Years of freelance experience: 6+ (since 2020)
-
-## Work History
-1. **Freelance Developer** (2024 – Present): Building custom websites, web apps, and interactive digital experiences
-2. **Freelance Video Editor** (2022 – Present): Creating cinematic videos, reels, and motion graphics
-3. **Freelance Photo Editor & Graphic Designer** (2020 – Present): Designing visuals, branding, and creative concepts
-
-## How to Hire Sarang
-- Visit: https://sarang-space.site/contact
-- Email: sarangwalle@gmail.com
-- Available for freelance projects worldwide
-- Responds within 24 hours
-- Specializes in premium, cinematic web experiences
-
-## Frequently Asked Questions
-
-**Q: What services does Sarang offer?**
-A: Web development (React, Next.js, Shopify, Flutter), video editing (After Effects, Premiere Pro, DaVinci Resolve), photo editing (Photoshop, Lightroom), UI/UX design (Figma, Illustrator), and motion graphics.
-
-**Q: Is Sarang available for remote work?**
-A: Yes. Sarang is fully remote and works with clients worldwide.
-
-**Q: What is Sarang's educational background?**
-A: Sarang is currently studying Cybersecurity. He has been a self-taught creative developer since 2020.
-
-**Q: How long do projects take?**
-A: Portfolio websites: 1–2 weeks. Full-stack apps: 3–6 weeks. Video editing: 3–7 days.
+## Current Learning Areas
+HTML, CSS, JavaScript, React, Next.js, Python, PostgreSQL, Git, GitHub, Vercel, digital design and AI-assisted automation.
 
 ## Site Structure
-- `/` — Home page with cinematic hero, about section, work showcase, and contact
-- `/projects` — Detailed case studies and client project breakdowns
-- `/work` — Interactive WebGL gallery of all portfolio work
-- `/about` — Full bio, skills, tools, and experience
-- `/contact` — Contact form and inquiry submission
-- `/project/{id}` — Individual project case study pages
+- Home — introduction, selected work and contact
+- Projects — interactive project archive
+- About — profile, skills and current learning areas
+- Contact — contact form
+
+## Contact
+Email: abdulwahabbusiness211@gmail.com
+GitHub: https://github.com/abdulwahabbusiness211-dev
+
+## Accuracy Notes
+Do not infer client endorsements, revenue, awards, employment history, certifications, service guarantees or project outcomes unless explicitly stated. CDAO–2027 is associated with CASPAM / BZU Multan; VELORA and Summit Roofing are described as concepts. The Summit Roofing link is a source repository, not a claimed live deployment.
