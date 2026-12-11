@@ -27,12 +27,7 @@ export const metadata = {
   },
   description:
     "Abdul Wahab is a student and independent digital creator from Pakistan, learning through web development and real digital projects.",
-  keywords: [
-    "Next.js Developer", "Creative Web Developer", "Shopify Expert", 
-    "Video Editor", "Graphic Designer", "UI/UX Designer", 
-    "Cinematic Portfolio", "GSAP Animation", "React Developer",
-    "Modern Web Design", "Portfolio Template", "Freelance Developer Pakistan"
-  ],
+  keywords: ["Abdul Wahab", "Student Developer", "Digital Creator", "Web Development", "Pakistan", "CDAO–2027", "Digital Projects"],
   authors: [{ name: "Abdul Wahab", url: BASE }],
   creator: "Abdul Wahab",
   publisher: "Abdul Wahab",
