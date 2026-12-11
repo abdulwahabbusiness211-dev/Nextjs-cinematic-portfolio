@@ -35,8 +35,9 @@ export default function ContactPage() {
     if (contactType === "phone") {
       const fullNumber = selectedCC.code + phoneNumber;
       const myNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919999999999";
+      if (!myNumber) { window.location.href = 'mailto:abdulwahabbusiness211@gmail.com?subject=Portfolio%20Enquiry'; return; }
       const msg = encodeURIComponent(
-        `Hi Sarang! My name is ${form.name}.\n\nReason: ${form.reason}\n\nMy number: +${fullNumber}`
+        `Hi Abdul Wahab! My name is ${form.name}.\n\nReason: ${form.reason}\n\nMy number: +${fullNumber}`
       );
       window.open(`https://wa.me/${myNumber}?text=${msg}`, "_blank");
       return;
