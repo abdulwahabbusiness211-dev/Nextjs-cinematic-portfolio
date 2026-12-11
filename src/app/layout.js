@@ -172,7 +172,6 @@ const jsonLd = {
       "name": "Abdul Wahab — Creative Developer",
       "image": `${BASE}/og-image.png`,
       "url": BASE,
-      "telephone": "+92-0000000000",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Pakistan",
