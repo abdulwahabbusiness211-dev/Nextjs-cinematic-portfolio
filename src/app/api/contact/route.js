@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { supabase } from '@/lib/supabase';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const DAILY_LIMIT = 3;
 
@@ -20,6 +19,11 @@ export async function POST(request) {
   if (!name || !email || !message) {
     return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
   }
+
+  if (!supabase || !process.env.RESEND_API_KEY || !process.env.ADMIN_EMAIL) {
+    return NextResponse.json({ error: 'Contact email service is not configured yet.' }, { status: 503 });
+  }
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
   // ── Rate limit: max 3 per IP per day ──────────────────────────
   const ip = getIP(request);
