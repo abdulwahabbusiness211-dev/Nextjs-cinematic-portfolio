@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -90,13 +89,7 @@ export default function Navbar() {
             </Link>
           )}
           <Link href="/" className="flex items-center hover:opacity-80 transition-opacity duration-300">
-            <Image
-              src="/photo/logo navbar inverse.png"
-              alt="Sarang — Portfolio Designer & Creative Developer"
-              width={120} height={40}
-              className="h-9 w-auto"
-              priority
-            />
+            <span className="font-black text-white text-xl tracking-[-0.08em]">AW<span className="text-[#ff6b1a]">.</span></span>
           </Link>
         </div>
 
@@ -171,7 +164,7 @@ export default function Navbar() {
             </li>
           </ul>
           <div className="mobile-nav-link mt-16 text-[10px] text-white/20 tracking-[0.4em] uppercase">
-            Sarang · Portfolio
+            Abdul Wahab · Portfolio
           </div>
         </div>
       )}
