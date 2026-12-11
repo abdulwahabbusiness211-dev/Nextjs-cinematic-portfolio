@@ -321,7 +321,7 @@ export default function ProjectsPage() {
     }
   }, [filteredFull, allFull, router]);
 
-  const categories = ["ALL", "WEBSITE", "DESIGNS", "PHOTOS", "VIDEOS"];
+  const categories = ["ALL", "WEBSITE"];
 
   return (
     <>
