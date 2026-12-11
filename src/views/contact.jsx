@@ -34,8 +34,8 @@ export default function ContactPage() {
     e.preventDefault();
     if (contactType === "phone") {
       const fullNumber = selectedCC.code + phoneNumber;
-      const myNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919999999999";
-      if (!myNumber) { window.location.href = 'mailto:abdulwahabbusiness211@gmail.com?subject=Portfolio%20Enquiry'; return; }
+      const myNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+      if (!myNumber) { window.location.href = "mailto:abdulwahabbusiness211@gmail.com?subject=Portfolio%20Enquiry"; return; }
       const msg = encodeURIComponent(
         `Hi Abdul Wahab! My name is ${form.name}.\n\nReason: ${form.reason}\n\nMy number: +${fullNumber}`
       );
@@ -147,9 +147,11 @@ export default function ContactPage() {
                 suppressHydrationWarning
                 type="button"
                 onClick={() => setContactType("phone")}
+                disabled={!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}
+                title={!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? "WhatsApp contact is not configured yet" : "Contact via WhatsApp"}
                 className={`flex-1 py-2 rounded-lg text-[10px] tracking-[0.2em] uppercase font-medium transition-all duration-200 ${
                   contactType === "phone" ? "bg-[#25D366] text-black" : "bg-white/5 text-white/60 hover:bg-white/10"
-                }`}
+                } ${!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? "opacity-30 cursor-not-allowed" : ""}`}
               >
                 WhatsApp
               </button>
