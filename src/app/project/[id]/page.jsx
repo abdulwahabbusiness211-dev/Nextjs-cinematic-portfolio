@@ -55,7 +55,9 @@ export default function ProjectPage() {
           setProject(data);
           setLoading(false);
         } else {
-          setNotFound(true);
+          const fallback = LOCAL_PROJECTS[id];
+          if (fallback) setProject(fallback);
+          else setNotFound(true);
           setLoading(false);
         }
       })
