@@ -4,7 +4,6 @@ import { jwtVerify } from 'jose';
 import { Resend } from 'resend';
 import { supabase } from '@/lib/supabase';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 async function isAdmin() {
   const store = await cookies();
@@ -25,6 +24,10 @@ export async function POST(request) {
   }
 
   try {
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json({ error: 'Email service is not configured yet.' }, { status: 503 });
+    }
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const formData = await request.formData();
     const to = formData.get('to');
     const subject = formData.get('subject');
