@@ -16,7 +16,7 @@ const round = (v, precision = 3) => parseFloat(v.toFixed(precision));
 const adjust = (v, fMin, fMax, tMin, tMax) => round(tMin + ((tMax - tMin) * (v - fMin)) / (fMax - fMin));
 
 const ProfileCardComponent = ({
-  avatarUrl = '/photo/about me.webp',
+  avatarUrl = '/aw-avatar.svg',
   iconUrl = '',
   grainUrl = '',
   innerGradient,
@@ -28,9 +28,9 @@ const ProfileCardComponent = ({
   enableMobileTilt = false,
   mobileTiltSensitivity = 5,
   miniAvatarUrl,
-  name = 'Sarang',
-  title = 'Creative Developer & Designer',
-  handle = 'sarang',
+  name = 'Abdul Wahab',
+  title = 'Student · Digital Creator',
+  handle = 'abdulwahab',
   status = 'Available for Hire',
   contactText = 'Hire Me',
   showUserInfo = true,
