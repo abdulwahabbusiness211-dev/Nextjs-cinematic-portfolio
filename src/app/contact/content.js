@@ -23,13 +23,13 @@ export const SECTION = {
 
 // Add / remove countries as needed. code = dial prefix (no +).
 export const COUNTRIES = [
+  { code: "92",  name: "Pakistan",      flag: "🇵🇰" },
   { code: "91",  name: "India",         flag: "🇮🇳" },
   { code: "1",   name: "US / Canada",   flag: "🇺🇸" },
   { code: "44",  name: "UK",            flag: "🇬🇧" },
   { code: "971", name: "UAE",           flag: "🇦🇪" },
   { code: "966", name: "Saudi Arabia",  flag: "🇸🇦" },
   { code: "974", name: "Qatar",         flag: "🇶🇦" },
-  { code: "92",  name: "Pakistan",      flag: "🇵🇰" },
   { code: "880", name: "Bangladesh",    flag: "🇧🇩" },
   { code: "94",  name: "Sri Lanka",     flag: "🇱🇰" },
   { code: "60",  name: "Malaysia",      flag: "🇲🇾" },
