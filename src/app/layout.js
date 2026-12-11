@@ -40,7 +40,7 @@ export const metadata = {
     title: "Abdul Wahab — Student & Digital Creator",
     description: "Abdul Wahab is a student and independent digital creator from Pakistan, learning through web development and real digital projects.",
     images: [{
-      url: "/og-image.png",
+      url: "/portfolio-cover.svg",
       width: 1200,
       height: 630,
       alt: "Abdul Wahab — Student & Digital Creator",
@@ -51,7 +51,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Abdul Wahab — Student & Digital Creator",
     description: "Abdul Wahab is a student and independent digital creator from Pakistan, learning through web development and real digital projects.",
-    images: ["/og-image.png"],
+    images: ["/portfolio-cover.svg"],
     creator: "@abdulwahab",
   },
 
@@ -69,10 +69,10 @@ export const metadata = {
 
   icons: {
     icon: [
-      { url: "/photo/favicon.png", type: "image/png" },
+      { url: "/aw-avatar.svg", type: "image/svg+xml" },
     ],
-    apple: "/photo/favicon.png",
-    shortcut: "/photo/favicon.png",
+    apple: "/aw-avatar.svg",
+    shortcut: "/aw-avatar.svg",
   },
 
   manifest: "/manifest.json",
