@@ -265,7 +265,7 @@ export default function ProjectPage() {
 
                     {services.length > 0 && (
                       <div>
-                        <p className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-2">Services</p>
+                        <p className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-2">Built With</p>
                         <ul className="flex flex-col gap-1.5">
                           {services.map((s) => (
                             <li key={s} className="flex items-center gap-2 text-white/60 text-sm">
@@ -298,13 +298,13 @@ export default function ProjectPage() {
 
             {/* ── CTA ── */}
             <div className="border-t border-white/5 py-24 px-6 md:px-16 text-center">
-              <p className="text-[10px] text-[#ff6b1a] tracking-[0.5em] uppercase mb-5 font-medium">Start Your Journey</p>
+              <p className="text-[10px] text-[#ff6b1a] tracking-[0.5em] uppercase mb-5 font-medium">More From My Work</p>
               <h2 className="font-black tracking-tighter leading-[0.9] mb-8 text-white" style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}>
                 Ready to Elevate<br />
                 <span className="ghost-orange italic font-serif">Your Brand Presence?</span>
               </h2>
               <p className="text-white/30 text-sm font-light mb-10 max-w-md mx-auto leading-relaxed">
-                From concept to completion, let's build something visually stunning and smooth to use.
+                Explore more projects, see how each idea was developed, or get in touch to discuss a digital idea.
               </p>
               <Link
                 href="/#contact-section"
