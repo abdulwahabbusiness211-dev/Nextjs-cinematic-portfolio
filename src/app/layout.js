@@ -12,7 +12,7 @@ const playfair = Playfair_Display({
   display: "swap"
 });
 
-const BASE = "https://abdul-wahab-cinematic-portfolio.vercel.app";
+const BASE = "https://abdul-wahab-cinematic-portfolio-abdulwahabbusiness211-3898.vercel.app";
 
 export const viewport = {
   themeColor: "#ff6b1a",
