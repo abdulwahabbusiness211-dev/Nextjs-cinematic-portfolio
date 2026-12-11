@@ -13,7 +13,7 @@ export default function Contact({ standalone = false }) {
   const ref = useRef(null);
   const [form, setForm] = useState({ name: '', contact: '', reason: '' });
   const [contactType, setContactType] = useState('email'); // 'email' | 'phone'
-  const [selectedCC, setSelectedCC] = useState(COUNTRY_LIST[0]); // default India
+  const [selectedCC, setSelectedCC] = useState(COUNTRY_LIST.find((country) => country.code === "92") || COUNTRY_LIST[0]); // default Pakistan
   const [showCCPicker, setShowCCPicker] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState('');
   const [status, setStatus] = useState('idle');
@@ -37,8 +37,9 @@ export default function Contact({ standalone = false }) {
     if (contactType === 'phone') {
       const fullNumber = selectedCC.code + phoneNumber;
       const myNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919999999999';
+      if (!myNumber) { window.location.href = 'mailto:abdulwahabbusiness211@gmail.com?subject=Portfolio%20Enquiry'; return; }
       const msg = encodeURIComponent(
-        `Hi Sarang! My name is ${form.name}.\n\nReason: ${form.reason}\n\nMy number: +${fullNumber}`
+        `Hi Abdul Wahab! My name is ${form.name}.\n\nReason: ${form.reason}\n\nMy number: +${fullNumber}`
       );
       window.open(`https://wa.me/${myNumber}?text=${msg}`, '_blank');
       return;
