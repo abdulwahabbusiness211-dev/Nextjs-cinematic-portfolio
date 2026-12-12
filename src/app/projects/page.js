@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import Cursor from "../../components/Cursor";
 import Navbar from "../../components/Navbar";
-import ProjectsPage from "../../views/projects";\nimport AWAssistant from "../../components/AWAssistant";
+import ProjectsPage from "../../views/projects";
+import AWAssistant from "../../components/AWAssistant";
 
 export const metadata = {
   title: "Projects — Abdul Wahab",
@@ -19,7 +20,8 @@ export default function Page() {
       <div className="relative z-10">
         <Suspense fallback={<div className="min-h-screen bg-[#060606]" />}>
           <ProjectsPage />
-        </Suspense>\n        <AWAssistant />
+        </Suspense>
+        <AWAssistant />
       </div>
     </main>
   );
