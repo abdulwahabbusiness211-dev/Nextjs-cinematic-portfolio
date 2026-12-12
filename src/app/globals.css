@@ -568,3 +568,22 @@ html::-webkit-scrollbar { display: none; }
 @keyframes aw-companion-wave{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-11px) rotate(.8deg)}}
 @media(max-width:767px){.aw-hero-companion{position:relative;right:auto;bottom:auto;width:100%;height:440px;min-height:0;margin:22px auto -12px}.aw-companion-person{width:100%;height:100%;right:auto}.aw-companion-person img{width:100%;max-width:360px;object-position:center bottom}.aw-companion-speech{top:0;left:2%;width:65%;padding:12px 13px}.aw-companion-speech strong{font-size:14px}.aw-companion-speech p{font-size:9px;max-height:58px}.aw-companion-controls{bottom:10px}.aw-companion-controls button,.aw-companion-controls select{padding:8px 9px;font-size:7px}.aw-companion-name{bottom:58px;right:8%}}
 @media(prefers-reduced-motion:reduce){.aw-companion-person{animation:none!important}}
+
+/* Gesture feedback: buttons drive visible presenter and hand motion. */
+.aw-companion-person{will-change:transform}
+.aw-companion-person.gesture-present{animation:aw-companion-float 5.5s ease-in-out infinite}
+.aw-companion-person.gesture-welcome{animation:aw-companion-wave 1.25s ease-in-out infinite}
+.aw-companion-person.gesture-point{animation:aw-companion-point 1.1s ease-in-out infinite}
+.aw-companion-person.gesture-listen{animation:aw-companion-listen 2.2s ease-in-out infinite}
+.aw-companion-hand{position:absolute;z-index:3;display:block;color:#ffad7d;font-size:clamp(22px,3vw,36px);line-height:1;text-shadow:0 0 18px #ff6b1a99;opacity:0;pointer-events:none}
+.aw-companion-hand-left{left:18%;top:43%;transform-origin:50% 90%}
+.aw-companion-hand-right{right:17%;top:41%;transform-origin:50% 90%}
+.aw-companion-person.gesture-welcome .aw-companion-hand-right{opacity:1;animation:aw-hand-wave .55s ease-in-out infinite alternate}
+.aw-companion-person.gesture-point .aw-companion-hand-right{opacity:1;font-size:clamp(32px,4vw,48px);animation:aw-hand-point .8s ease-in-out infinite alternate}
+.aw-companion-person.gesture-listen .aw-companion-hand-left{opacity:.8;animation:aw-hand-listen 1.5s ease-in-out infinite}
+@keyframes aw-companion-point{0%,100%{transform:translate(0,0) rotate(-.5deg)}50%{transform:translate(-8px,-8px) rotate(1deg)}}
+@keyframes aw-companion-listen{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-5px) rotate(-1.2deg)}}
+@keyframes aw-hand-wave{from{transform:rotate(-28deg) translateY(-2px)}to{transform:rotate(28deg) translateY(-12px)}}
+@keyframes aw-hand-point{from{transform:translate(0,0) rotate(-18deg) scale(.9)}to{transform:translate(12px,-12px) rotate(18deg) scale(1.1)}}
+@keyframes aw-hand-listen{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-7px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.aw-companion-person,.aw-companion-hand{animation:none!important}}
