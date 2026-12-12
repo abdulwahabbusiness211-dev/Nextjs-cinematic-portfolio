@@ -9,8 +9,10 @@ import ContactPopup from "./ContactPopup";
 gsap.registerPlugin(ScrollTrigger);
 
 const LINKS = [
-  { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Journey", href: "/journey" },
+  { label: "Capabilities", href: "/capabilities" },
   { label: "Contact", href: "/contact" },
 ];
 
