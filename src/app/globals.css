@@ -325,3 +325,20 @@ html::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .portrait-kenburns, .portrait-light-sweep { animation: none; }
 }
+
+/* Reliable route transition: hidden at rest, self-clears on every device. */
+.route-sweep { display: none; }
+.route-sweep.is-active { display: block; }
+.route-sweep.is-active .route-sweep-panel {
+  animation: route-panel-pass 900ms cubic-bezier(.76,0,.24,1) both;
+}
+.route-sweep.is-active .route-sweep-panel-2 { animation-delay: 70ms; }
+.route-sweep.is-active .route-sweep-panel-3 { animation-delay: 140ms; }
+@keyframes route-panel-pass {
+  0% { transform: translate3d(110%,0,0); }
+  38% { transform: translate3d(0,0,0); }
+  100% { transform: translate3d(-115%,0,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-sweep, .route-sweep.is-active { display: none !important; }
+}
