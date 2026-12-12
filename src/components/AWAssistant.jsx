@@ -153,6 +153,9 @@ export default function AWAssistant() {
       </div>
       <div className="aw-companion-controls">
         <button type="button" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
+        <button type="button" onClick={() => setGesture("present")} aria-label="Presenter pose">PRESENT</button>
+        <button type="button" onClick={() => setGesture("welcome")} aria-label="Wave pose">WAVE</button>
+        <button type="button" onClick={() => setGesture("point")} aria-label="Pointing pose">POINT</button>
         <button type="button" className={listening ? "active" : ""} onClick={toggleMic} aria-label={listening ? "Stop listening" : "Ask by voice"}>{listening ? "■" : "◉"}</button>
         <button type="button" className={voiceEnabled ? "active" : ""} onClick={toggleVoice}>{voiceEnabled ? "VOICE ON" : "VOICE OFF"}</button>
         <select value={language} onChange={e => setLanguage(e.target.value)} aria-label="Guide language"><option>Auto</option><option>English</option><option>Urdu</option></select>
