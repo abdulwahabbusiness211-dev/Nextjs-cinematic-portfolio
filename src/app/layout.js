@@ -4,7 +4,6 @@ import TrackVisit from "@/components/TrackVisit";
 import { Analytics } from "@vercel/analytics/next";
 import NewsletterPopup from "@/components/NewsletterPopup";
 import PageTransition from "@/components/PageTransition";
-import AWAssistant from "@/components/AWAssistant";
 import CursorSpotlight from "@/components/CursorSpotlight";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -147,7 +146,6 @@ export default function RootLayout({ children }) {
         {children}
         <Analytics />
         <NewsletterPopup />
-        <AWAssistant />
       </body>
     </html>
   );
