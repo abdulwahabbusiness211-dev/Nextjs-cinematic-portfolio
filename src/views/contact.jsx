@@ -123,7 +123,7 @@ export default function ContactPage() {
 
         {/* LEFT — Form */}
         <div className="w-full md:w-[42%] pr-0 md:pr-12">
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5" aria-label="Contact form">
+          <form onSubmit={handleSubmit} className="sweep-card flex flex-col gap-5 rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-6" aria-label="Contact form">
 
             <div className="flex flex-col gap-1.5">
               <span className="text-[10px] text-white/60 tracking-[0.3em] uppercase">Name</span>
