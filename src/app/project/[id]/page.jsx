@@ -6,29 +6,65 @@ import gsap from "gsap";
 import PageShell from "../../../components/PageShell";
 
 const LOCAL_PROJECTS = {
-  "cdao-2027": {
-    id: "cdao-2027", title: "CDAO–2027", category: "Digital Platform",
-    description: "A digital artifact olympiad platform concept for CASPAM / BZU Multan, connecting real-world problems, mathematical models, software and measurable impact.",
-    tech: "Next.js, Vercel, Product Design", image_url: "/cdao-cover.svg",
-    link: "https://cdao-2027.vercel.app", year: "2026"
-  },
   "velora": {
-    id: "velora", title: "VELORA", category: "Website Concept",
-    description: "A luxury restaurant website concept with an obsidian visual identity, editorial presentation, rich menu structure and cinematic interactions.",
-    tech: "Next.js, React, Motion Design", image_url: "/velora-cover.svg",
+    id: "velora", title: "VELORA", category: "Hospitality · Website Concept",
+    description: "A refined restaurant web experience focused on atmosphere, menu presentation, signature dishes and reservations.",
+    tech: "Next.js, React, Motion Design", image_url: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85",
     link: "https://velora-restaurant-3nin6njd4-abdulwahabbusiness211-3898.vercel.app", year: "2026"
   },
   "summit-roofing": {
-    id: "summit-roofing", title: "Summit Roofing", category: "Website Concept",
-    description: "A service-business website concept focused on clear messaging, trust and a premium presentation. The source repository is available to explore.",
-    tech: "Web Design, Responsive UI", image_url: "/summit-cover.svg",
-    link: "https://github.com/abdulwahabbusiness211-dev/summit-roofing", year: "2026"
+    id: "summit-roofing", title: "Summit Roofing", category: "Construction · Website Concept",
+    description: "A roofing business website concept featuring service information, project imagery, trust-focused content and an estimate enquiry flow.",
+    tech: "Web Design, Responsive UI, Vercel", image_url: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1800&q=85",
+    link: "https://summit-roofing.vercel.app", year: "2026"
   },
-  "portfolio": {
-    id: "portfolio", title: "Personal Portfolio", category: "Creative Development",
-    description: "An evolving portfolio exploring cinematic presentation, interaction design and digital storytelling.",
-    tech: "Next.js, GSAP, Framer Motion", image_url: "/portfolio-cover.svg",
-    link: "https://abdul-wahab-portfolio-xi.vercel.app", year: "2026"
+  "aurel-estates": {
+    id: "aurel-estates", title: "AUREL Estates", category: "Real Estate · Website Concept",
+    description: "An editorial property discovery experience with listing exploration and enquiry interactions.",
+    tech: "Web Design, UI, Vercel", image_url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85",
+    link: "https://aurel-estates-abdulwahabbusiness211-3898.vercel.app", year: "2026"
+  },
+  "maison-elan": {
+    id: "maison-elan", title: "Maison Élan", category: "Fashion · Website Concept",
+    description: "A fashion storefront concept with editorial styling and product-led presentation.",
+    tech: "E-commerce UI, Visual Design", image_url: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85",
+    link: "https://maison-elan-abdulwahabbusiness211-3898.vercel.app", year: "2026"
+  },
+  "nova-ai": {
+    id: "nova-ai", title: "NOVA AI", category: "Technology · SaaS Concept",
+    description: "A SaaS-style AI product concept exploring feature storytelling and a conversion-focused structure.",
+    tech: "SaaS UI, AI Product Storytelling", image_url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1800&q=85",
+    link: "https://nova-ai-abdulwahabbusiness211-3898.vercel.app", year: "2026"
+  },
+  "solea-resorts": {
+    id: "solea-resorts", title: "SOLÉA Resorts", category: "Hospitality · Website Concept",
+    description: "A luxury hospitality concept designed around destination imagery and stay discovery.",
+    tech: "Hospitality, Web Design", image_url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1800&q=85",
+    link: "https://solea-resorts-abdulwahabbusiness211-3898.vercel.app", year: "2026"
+  },
+  "vitalis-healthcare": {
+    id: "vitalis-healthcare", title: "VITALIS", category: "Healthcare · Website Concept",
+    description: "A healthcare website concept emphasizing clarity, accessible information and trust.",
+    tech: "Healthcare UI, Responsive Design", image_url: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1800&q=85",
+    link: "https://vitalis-healthcare.vercel.app", year: "2026"
+  },
+  "apex-automotive": {
+    id: "apex-automotive", title: "APEX Automotive", category: "Automotive · Website Concept",
+    description: "A premium vehicle showcase concept with product-focused visual storytelling.",
+    tech: "Automotive, Visual Storytelling", image_url: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+    link: "https://apex-automotive-abdulwahabbusiness211-3898.vercel.app", year: "2026"
+  },
+  "frame-studio": {
+    id: "frame-studio", title: "FRAME Studio", category: "Creative · Agency Website Concept",
+    description: "A creative agency website concept focused on visual identity and service presentation.",
+    tech: "Agency Website, Brand Presentation", image_url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85",
+    link: "https://frame-studio-abdulwahabbusiness211-3898.vercel.app", year: "2026"
+  },
+  "cdao-2027": {
+    id: "cdao-2027", title: "CDAO–2027", category: "Education · Own Initiative",
+    description: "A digital artifact olympiad initiative for CASPAM / BZU Multan, connecting real-world problems, mathematical models, software and measurable impact.",
+    tech: "Next.js, Vercel, Product Design", image_url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
+    link: "https://cdao-2027.vercel.app", year: "2026"
   }
 };
 
