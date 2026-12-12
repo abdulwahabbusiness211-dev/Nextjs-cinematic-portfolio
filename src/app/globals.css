@@ -436,3 +436,46 @@ html::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .cursor-spotlight { display: none !important; }
 }
+
+
+/* AW HUMAN PRESENTER — centered, expressive, page-aware 3D guide */
+.aw-human-guide{position:fixed;z-index:1001;left:50%;bottom:12px;transform:translateX(-50%);width:min(520px,96vw);height:470px;pointer-events:none;font-family:var(--font-inter),Inter,sans-serif}
+.aw-guide-bubble{position:absolute;z-index:4;left:50%;bottom:345px;transform:translateX(-50%);width:min(440px,calc(100vw - 28px));padding:16px 19px 17px;border:1px solid rgba(255,255,255,.17);border-radius:18px;background:linear-gradient(145deg,rgba(22,23,29,.96),rgba(8,9,13,.95));box-shadow:0 18px 65px #0009,0 0 35px #ff6b1a16;backdrop-filter:blur(20px);color:#fff;animation:aw-bubble-arrive .7s cubic-bezier(.16,1,.3,1) both;pointer-events:auto}
+.aw-guide-eyebrow{display:flex;align-items:center;gap:8px;color:#ff9a65;font-size:8px;font-weight:800;letter-spacing:.19em}
+.aw-guide-eyebrow i{width:6px;height:6px;border-radius:50%;background:#65d69a;box-shadow:0 0 10px #65d69a}
+.aw-guide-bubble strong{display:block;margin-top:9px;font-size:14px;letter-spacing:-.025em}
+.aw-guide-bubble p{margin:7px 0 0;color:#ffffffbd;font-size:11px;line-height:1.65}
+.aw-guide-tail{position:absolute;left:calc(50% - 8px);bottom:-8px;width:15px;height:15px;transform:rotate(45deg);border-right:1px solid #ffffff22;border-bottom:1px solid #ffffff22;background:#0d0e14}
+.aw-guide-notice{display:block;margin-top:8px;color:#ffb18b;font-size:9px}
+.aw-human-stage{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);width:330px;height:340px;pointer-events:none;animation:aw-human-drift 6.5s ease-in-out infinite}
+.aw-human-stage canvas{position:absolute!important;inset:0;z-index:2}
+.aw-presenter-loading{position:absolute;inset:0;display:grid;place-items:center;color:#ff8a4a;font-size:30px;font-weight:950}
+.aw-human-aura{position:absolute;left:50%;top:52%;width:240px;height:250px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,107,26,.18),rgba(255,107,26,.045) 42%,transparent 72%);filter:blur(9px)}
+.aw-human-orbit{position:absolute;left:50%;top:55%;width:245px;height:82px;border:1px solid #ff8b4b38;border-radius:50%;transform:translate(-50%,-50%) rotate(-13deg);box-shadow:0 0 25px #ff6b1a13}
+.aw-human-floor{position:absolute;left:50%;bottom:17px;width:170px;height:22px;transform:translateX(-50%);border-radius:50%;background:#ff79251c;filter:blur(13px)}
+.aw-human-controls{position:absolute;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #ffffff20;border-radius:30px;background:#090a0edb;box-shadow:0 12px 35px #0008;backdrop-filter:blur(16px);pointer-events:auto;white-space:nowrap}
+.aw-guide-control{height:30px;padding:0 11px;border:1px solid #ffffff20;border-radius:20px;color:#ffffffad;background:#ffffff09;font-size:8px;font-weight:800;letter-spacing:.12em;transition:all .25s ease}
+.aw-guide-control:hover,.aw-guide-control.active{border-color:#ff8b4b7a;color:#ffad80;background:#ff6b1a18}
+.aw-guide-mic{width:32px;padding:0;font-size:14px}.aw-guide-mic.active{color:white;background:#b43b32;border-color:#e45b50;animation:aw-mic-pulse 1.2s ease infinite}
+.aw-human-controls select{max-width:72px;padding:0 5px;border:0;outline:0;color:#ffad80;background:transparent;font-size:9px}
+.aw-human-controls option{color:#111}
+.aw-guide-question{position:absolute;z-index:6;left:50%;bottom:49px;transform:translateX(-50%);display:flex;gap:6px;width:min(380px,calc(100vw - 30px));padding:7px;border:1px solid #ffffff24;border-radius:15px;background:#101116f2;box-shadow:0 15px 45px #0009;pointer-events:auto}
+.aw-guide-question input{flex:1;min-width:0;padding:9px;border:0;outline:0;color:white;background:transparent;font-size:11px}
+.aw-guide-question input::placeholder{color:#ffffff65}
+.aw-guide-question button{padding:0 12px;border-radius:10px;color:#17100c;background:#ff8b4b;font-size:9px;font-weight:900}
+.aw-guide-question button:disabled{opacity:.4}
+@keyframes aw-human-drift{0%,100%{transform:translateX(-50%) translateY(0) rotate(-.5deg)}25%{transform:translateX(calc(-50% - 13px)) translateY(-5px) rotate(.7deg)}55%{transform:translateX(calc(-50% + 12px)) translateY(-2px) rotate(-.7deg)}78%{transform:translateX(calc(-50% - 5px)) translateY(-7px) rotate(.4deg)}}
+@keyframes aw-bubble-arrive{from{opacity:0;transform:translate(-50%,12px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:700px){
+ .aw-human-guide{bottom:5px;height:340px;width:100vw}
+ .aw-guide-bubble{bottom:247px;width:calc(100vw - 24px);padding:11px 13px 12px;border-radius:14px}
+ .aw-guide-eyebrow{font-size:7px}.aw-guide-bubble strong{margin-top:6px;font-size:12px}.aw-guide-bubble p{font-size:9px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ .aw-human-stage{bottom:34px;width:255px;height:255px}
+ .aw-human-aura{width:190px;height:190px}.aw-human-orbit{width:190px;height:62px}
+ .aw-human-controls{bottom:2px;gap:4px;padding:5px}
+ .aw-guide-control{height:27px;padding:0 8px;font-size:7px}.aw-guide-mic{width:29px;padding:0}
+ .aw-human-controls select{max-width:58px;font-size:8px}
+ .aw-guide-question{bottom:40px}
+}
+@media(max-height:650px) and (min-width:701px){.aw-human-guide{transform:translateX(-50%) scale(.82);transform-origin:bottom center;bottom:0}}
+@media(prefers-reduced-motion:reduce){.aw-human-stage,.aw-guide-bubble{animation:none!important}.aw-guide-control{transition:none}}
