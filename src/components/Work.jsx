@@ -46,7 +46,7 @@ export default function Work() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7">
           {PROJECTS.map((project) => (
-            <article key={project.n} className="work-project group min-w-0">
+            <article key={project.n} className="work-project sweep-card group min-w-0">
               <a href={project.href} target="_blank" rel="noopener noreferrer" className="block">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
                   <img src={project.image} alt={project.name + " — real-world visual representing the project industry"} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]" />
