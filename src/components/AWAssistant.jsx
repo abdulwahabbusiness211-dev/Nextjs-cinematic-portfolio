@@ -1,9 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 
-const AvatarScene = dynamic(() => import("./AWAvatarScene"), { ssr: false, loading: () => <div className="aw-presenter-loading">AW</div> });
 const PAGE = {
   "/": ["Welcome to Abdul's portfolio", "Welcome! I'm AW, your interactive portfolio guide. I'll walk you through the work, explain the ideas, and help you explore. You can ask me in English or Urdu."],
   "/about": ["About Abdul", "This is the About page. It introduces Abdul Wahab, a student and independent digital creator from Pakistan, his learning journey, interests, and approach to building digital experiences."],
@@ -139,33 +137,31 @@ export default function AWAssistant() {
     } catch { setListening(false); setGesture("present"); setNotice("Couldn't start the microphone. Check browser permissions."); }
   };
 
-  return <section className="aw-human-guide aw-guide-v2" aria-label="Meet Abdul's interactive portfolio guide">
-    <div className="aw-guide-copy">
-      <span className="aw-guide-eyebrow"><i/> AW · YOUR PORTFOLIO GUIDE</span>
-      <div className="aw-guide-copy-grid">
-        <div className="aw-guide-message">
-          <p className="aw-guide-kicker">A PERSONAL INTRODUCTION</p>
-          <h2>{busy ? "One moment…" : guide[0]}</h2>
-          <p className="aw-guide-text">{bubble}</p>
-          {notice && <small className="aw-guide-notice">{notice}</small>}
-          <div className="aw-human-controls">
-            <button type="button" className="aw-guide-control aw-guide-ask" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
-            <button type="button" className={"aw-guide-control aw-guide-mic" + (listening ? " active" : "")} onClick={toggleMic} aria-label={listening ? "Stop listening" : "Ask by voice"}>{listening ? "■" : "◉"}</button>
-            <button type="button" className={"aw-guide-control aw-guide-voice" + (voiceEnabled ? " active" : "")} onClick={toggleVoice} aria-label={voiceEnabled ? "Mute guide voice" : "Enable guide voice"}>{voiceEnabled ? "VOICE ON" : "VOICE OFF"}</button>
-            <select value={language} onChange={e => setLanguage(e.target.value)} aria-label="Guide language"><option>Auto</option><option>English</option><option>Urdu</option></select>
-          </div>
-          {questionOpen && <form className="aw-guide-question" onSubmit={e => { e.preventDefault(); ask(); }}>
-            <input value={question} onChange={e => setQuestion(e.target.value)} placeholder="Ask about this page…" maxLength={1000} aria-label="Ask AW a question"/>
-            <button type="submit" disabled={!question.trim() || busy}>SEND ↗</button>
-          </form>}
-        </div>
-        <div className={"aw-human-stage" + (speaking ? " is-speaking" : "") + (listening ? " is-listening" : "")}>
-          <div className="aw-human-aura"/><div className="aw-human-orbit"/>
-          <AvatarScene speaking={speaking} gesture={gesture} />
-          <span className="aw-human-floor"/>
-          <span className="aw-presenter-caption">ABDUL WAHAB <i/></span>
-        </div>
+  return <div className="aw-hero-companion" aria-label="Abdul Wahab interactive portfolio guide">
+    <div className="aw-companion-scene">
+      <div className="aw-companion-glow"/>
+      <div className="aw-companion-speech" role="status">
+        <span className="aw-guide-eyebrow"><i/> AW · YOUR PORTFOLIO GUIDE</span>
+        <strong>{busy ? "One moment…" : guide[0]}</strong>
+        <p>{bubble}</p>
+        {notice && <small>{notice}</small>}
       </div>
+      <div className={"aw-companion-person" + (speaking ? " is-speaking" : "") + (listening ? " is-listening" : "") + " gesture-" + gesture}>
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/88aa5cf4-c63d-4d9a-a573-8d69ec40cea9.png" alt="Portrait of Abdul Wahab in a black suit and glasses" />
+        <span className="aw-companion-hand aw-companion-hand-left">✧</span>
+        <span className="aw-companion-hand aw-companion-hand-right">✧</span>
+      </div>
+      <div className="aw-companion-controls">
+        <button type="button" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
+        <button type="button" className={listening ? "active" : ""} onClick={toggleMic} aria-label={listening ? "Stop listening" : "Ask by voice"}>{listening ? "■" : "◉"}</button>
+        <button type="button" className={voiceEnabled ? "active" : ""} onClick={toggleVoice}>{voiceEnabled ? "VOICE ON" : "VOICE OFF"}</button>
+        <select value={language} onChange={e => setLanguage(e.target.value)} aria-label="Guide language"><option>Auto</option><option>English</option><option>Urdu</option></select>
+      </div>
+      {questionOpen && <form className="aw-companion-question" onSubmit={e => { e.preventDefault(); ask(); }}>
+        <input value={question} onChange={e => setQuestion(e.target.value)} placeholder="Ask about this page…" maxLength={1000} aria-label="Ask AW a question"/>
+        <button type="submit" disabled={!question.trim() || busy}>SEND ↗</button>
+      </form>}
+      <span className="aw-companion-name">ABDUL WAHAB <i/></span>
     </div>
-  </section>
+  </div>
 }
