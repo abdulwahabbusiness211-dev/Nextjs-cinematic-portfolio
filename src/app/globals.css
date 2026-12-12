@@ -399,3 +399,40 @@ html::-webkit-scrollbar { display: none; }
 .aw-live-button{padding:7px 9px;border:1px solid rgba(255,107,26,.48);border-radius:30px;color:#ffad7e;background:rgba(255,107,26,.09);font-size:8px;letter-spacing:.1em;white-space:nowrap}
 .aw-live-button.active{color:#fff;border-color:#e95b50;background:rgba(195,57,49,.2);box-shadow:0 0 18px rgba(195,57,49,.14)}
 .aw-live-button:disabled{opacity:.5}
+
+
+/* Cinematic cursor spotlight: warm light with a softly defocused halo. */
+.cursor-spotlight {
+  --spot-x: 50vw;
+  --spot-y: 50vh;
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .28s ease;
+  background: radial-gradient(
+    circle 185px at var(--spot-x) var(--spot-y),
+    rgba(255, 143, 76, .13) 0%,
+    rgba(255, 107, 26, .075) 22%,
+    rgba(255, 107, 26, .025) 48%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+}
+.cursor-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  mask-image: radial-gradient(circle 155px at var(--spot-x) var(--spot-y), rgba(0,0,0,.72) 0%, rgba(0,0,0,.4) 48%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 155px at var(--spot-x) var(--spot-y), rgba(0,0,0,.72) 0%, rgba(0,0,0,.4) 48%, transparent 100%);
+}
+.cursor-spotlight.is-visible { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .cursor-spotlight { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-spotlight { display: none !important; }
+}
