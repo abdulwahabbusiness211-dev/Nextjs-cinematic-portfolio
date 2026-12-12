@@ -68,6 +68,12 @@ function Character({ speaking, gesture }) {
       <mesh position={[.28,.49,.55]} scale={[.13,.09,.055]}><sphereGeometry args={[1,24,16]}/><meshStandardMaterial color="#f4e9df"/></mesh>
       <mesh position={[-.27,.49,.6]} scale={[.047,.058,.035]}><sphereGeometry args={[1,20,16]}/><meshStandardMaterial color="#382a24"/></mesh>
       <mesh position={[.29,.49,.6]} scale={[.047,.058,.035]}><sphereGeometry args={[1,20,16]}/><meshStandardMaterial color="#382a24"/></mesh>
+
+      <mesh position={[-.28,.49,.635]}><torusGeometry args={[.17,.022,10,40]}/><meshStandardMaterial color="#18283c" metalness={.55} roughness={.25}/></mesh>
+      <mesh position={[.28,.49,.635]}><torusGeometry args={[.17,.022,10,40]}/><meshStandardMaterial color="#18283c" metalness={.55} roughness={.25}/></mesh>
+      <mesh position={[0,.49,.65]} scale={[.16,.025,.025]}><boxGeometry args={[1,1,1]}/><meshStandardMaterial color="#18283c" metalness={.55}/></mesh>
+      <mesh position={[-.48,.5,.42]} rotation={[0,0,-.08]} scale={[.24,.025,.025]}><boxGeometry args={[1,1,1]}/><meshStandardMaterial color="#18283c" metalness={.5}/></mesh>
+      <mesh position={[.48,.5,.42]} rotation={[0,0,.08]} scale={[.24,.025,.025]}><boxGeometry args={[1,1,1]}/><meshStandardMaterial color="#18283c" metalness={.5}/></mesh>
       <mesh position={[0,.3,.62]} scale={[.1,.18,.12]}><sphereGeometry args={[1,24,24]}/><meshStandardMaterial color="#ad7359"/></mesh>
       <mesh ref={mouth} position={[0,.08,.585]} scale={[.14,.035,.025]}><sphereGeometry args={[1,24,16]}/><meshStandardMaterial color="#542b2a"/></mesh>
     </group>
