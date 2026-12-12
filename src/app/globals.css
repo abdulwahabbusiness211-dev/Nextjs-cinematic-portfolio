@@ -538,3 +538,33 @@ html::-webkit-scrollbar { display: none; }
  .aw-guide-v2 .aw-guide-question{width:100%!important}
 }
 @media(prefers-reduced-motion:reduce){.aw-guide-v2 .aw-human-stage{animation:none!important}}
+
+/* AW presenter: embedded in the hero composition, never fixed to the viewport or inserted between content cards. */
+.aw-hero-companion{position:absolute;z-index:15;right:clamp(12px,5vw,90px);bottom:0;width:min(42vw,480px);height:min(78vh,680px);min-height:420px;pointer-events:none}
+.aw-companion-scene{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.aw-companion-glow{position:absolute;bottom:3%;left:50%;width:85%;height:44%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,107,26,.24),rgba(255,107,26,.04) 52%,transparent 72%);filter:blur(18px)}
+.aw-companion-person{position:absolute;z-index:2;bottom:0;right:0;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;animation:aw-companion-float 5.5s ease-in-out infinite;transform-origin:50% 85%}
+.aw-companion-person img{width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:.95;filter:drop-shadow(0 18px 34px #000b);mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)}
+.aw-companion-speech{position:absolute;z-index:4;top:8%;left:-18%;width:min(340px,86%);padding:17px 19px;border:1px solid #ff9b6140;border-radius:17px;background:linear-gradient(145deg,#171719ed,#0b0c10ed);box-shadow:0 18px 50px #0008;backdrop-filter:blur(14px);pointer-events:auto}
+.aw-guide-eyebrow{display:flex;align-items:center;gap:7px;color:#ff9b61;font-size:8px;letter-spacing:.19em;font-weight:800}
+.aw-guide-eyebrow i{width:6px;height:6px;border-radius:50%;background:#62d69b;box-shadow:0 0 10px #62d69b}
+.aw-companion-speech strong{display:block;margin-top:10px;color:#fff;font-size:17px;line-height:1.15;letter-spacing:-.04em}
+.aw-companion-speech p{margin:8px 0 0;color:#ffffffa8;font-size:10px;line-height:1.55;max-height:78px;overflow:auto}
+.aw-companion-speech small{display:block;margin-top:5px;color:#ff9b61;font-size:9px}
+.aw-companion-controls{position:absolute;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border:1px solid #ffffff25;border-radius:30px;background:#08090ddd;box-shadow:0 12px 34px #0009;backdrop-filter:blur(16px);pointer-events:auto;white-space:nowrap}
+.aw-companion-controls button,.aw-companion-controls select{border:0;border-radius:22px;background:#ffffff0c;color:#ffffffc7;padding:9px 11px;font-size:8px;letter-spacing:.1em}
+.aw-companion-controls button.active{color:#ffad7d;background:#ff6b1a1c}
+.aw-companion-controls select{outline:none}
+.aw-companion-question{position:absolute;z-index:6;bottom:68px;left:50%;transform:translateX(-50%);display:flex;gap:6px;width:min(340px,95%);padding:7px;border:1px solid #ffffff26;border-radius:20px;background:#0a0b0ef2;pointer-events:auto}
+.aw-companion-question input{min-width:0;flex:1;background:transparent;color:white;padding:8px;font-size:11px;outline:none}
+.aw-companion-question button{padding:8px 12px;border-radius:16px;background:#ff6b1a;color:#090909;font-size:9px;font-weight:800}
+.aw-companion-name{position:absolute;z-index:4;bottom:76px;right:8%;color:#ffffff9a;font-size:8px;letter-spacing:.23em;font-weight:800}
+.aw-companion-name i{display:inline-block;width:6px;height:6px;margin-left:7px;border-radius:50%;background:#62d69b}
+.aw-companion-person.gesture-welcome{animation:aw-companion-wave 3.5s ease-in-out infinite}
+.aw-companion-person.gesture-point{transform:translateX(7px) rotate(1deg)}
+.aw-companion-person.gesture-listen{transform:translateX(-5px) rotate(-1deg)}
+.aw-companion-person.is-speaking img{filter:drop-shadow(0 18px 34px #000b) brightness(1.05)}
+@keyframes aw-companion-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes aw-companion-wave{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-11px) rotate(.8deg)}}
+@media(max-width:767px){.aw-hero-companion{position:relative;right:auto;bottom:auto;width:100%;height:440px;min-height:0;margin:22px auto -12px}.aw-companion-person{width:100%;height:100%;right:auto}.aw-companion-person img{width:100%;max-width:360px;object-position:center bottom}.aw-companion-speech{top:0;left:2%;width:65%;padding:12px 13px}.aw-companion-speech strong{font-size:14px}.aw-companion-speech p{font-size:9px;max-height:58px}.aw-companion-controls{bottom:10px}.aw-companion-controls button,.aw-companion-controls select{padding:8px 9px;font-size:7px}.aw-companion-name{bottom:58px;right:8%}}
+@media(prefers-reduced-motion:reduce){.aw-companion-person{animation:none!important}}
