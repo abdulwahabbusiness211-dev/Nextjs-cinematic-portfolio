@@ -44,7 +44,7 @@ export default function Hero() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[135vh] flex flex-col justify-center px-10 md:px-24 overflow-hidden"
+      className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-7 md:px-24 overflow-hidden"
     >
       <div className="relative z-10 max-w-5xl">
         <p className="hero-label text-[10px] md:text-xs text-[#ff6b1a] tracking-[0.2em] uppercase font-bold mb-6">
@@ -52,16 +52,15 @@ export default function Hero() {
         </p>
 
         <h1
-          className="font-black tracking-tighter leading-[0.75] mb-12 flex flex-col relative z-10 hero-clamp-text"
+          aria-label="Hi, I'm Abdul Wahab"
+          className="relative z-10 mb-8 w-full max-w-full whitespace-nowrap font-black uppercase leading-none tracking-[-0.075em] text-white"
+          style={{ fontSize: "clamp(1.55rem, 8.15vw, 8rem)" }}
         >
-          <span className="hero-line block ghost z-0">Hey, I'm</span>
-          <span className="block text-white -mt-2 md:-mt-6 z-10 hero-perspective">
-            {"Abdul Wahab.".split("").map((char, index) => (
-              <span key={index} className="hero-letter inline-block">
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
-          </span>
+          {"HI, I'M ABDUL WAHAB".split("").map((char, index) => (
+            <span key={index} className="hero-letter inline-block">
+              {char === " " ? "\u00A0" : char}
+            </span>
+          ))}
         </h1>
 
         <div className="max-w-lg hero-sub flex flex-col gap-6">
