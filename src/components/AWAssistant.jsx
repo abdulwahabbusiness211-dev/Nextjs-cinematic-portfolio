@@ -31,6 +31,7 @@ export default function AWAssistant() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const [listening, setListening] = useState(false);
   const [preference, setPreference] = useState("Auto");
   const [voiceEnabled, setVoiceEnabled] = useState(false);
@@ -50,6 +51,9 @@ export default function AWAssistant() {
     utterance.lang = lang;
     utterance.rate = 0.96;
     utterance.pitch = 1.02;
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
     const voices = window.speechSynthesis.getVoices();
     const voice = voices.find((item) => item.lang && item.lang.toLowerCase() === lang.toLowerCase()) || voices.find((item) => item.lang && item.lang.toLowerCase().startsWith(lang.slice(0, 2)));
     if (voice) utterance.voice = voice;
@@ -64,6 +68,7 @@ export default function AWAssistant() {
       mountedRef.current = false;
       recognitionRef.current?.stop?.();
       window.speechSynthesis?.cancel?.();
+      setSpeaking(false);
     };
   }, []);
 
@@ -94,7 +99,7 @@ export default function AWAssistant() {
       const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, page: pathname, history: next.filter((item) => item.page !== "__guide").slice(-12) })
+        body: JSON.stringify({ message: text, page: pathname, history: next.slice(0, -1).filter((item) => item.page !== "__guide").slice(-12) })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "I couldn't reach the assistant service.");
@@ -155,7 +160,7 @@ export default function AWAssistant() {
         <div className="aw-header-identity"><span className="aw-header-mark">AW<span>.</span></span><span><strong>AW AI</strong><small>YOUR PORTFOLIO GUIDE</small></span></div>
         <div className="aw-header-actions"><button className={"aw-voice-toggle" + (voiceEnabled ? " active" : "")} onClick={toggleVoice}>{voiceEnabled ? "◖ VOICE ON" : "◗ VOICE"}</button><button className="aw-close-button" onClick={closePanel} aria-label="Close assistant">×</button></div>
       </header>
-      <div className="aw-avatar-stage"><div className="aw-avatar-orbit aw-orbit-one" /><div className="aw-avatar-orbit aw-orbit-two" /><AvatarScene speaking={busy || listening} /><div className="aw-avatar-caption"><i className="aw-online-dot" /> AW · DIGITAL GUIDE <span>/</span> {busy ? "THINKING" : listening ? "LISTENING" : "ONLINE"}</div><div className="aw-avatar-intro"><b>01</b> Ask me about this page</div></div>
+      <div className="aw-avatar-stage"><div className="aw-avatar-orbit aw-orbit-one" /><div className="aw-avatar-orbit aw-orbit-two" /><AvatarScene speaking={speaking || busy || listening} /><div className="aw-avatar-caption"><i className="aw-online-dot" /> AW · DIGITAL GUIDE <span>/</span> {busy ? "THINKING" : listening ? "LISTENING" : "ONLINE"}</div><div className="aw-avatar-intro"><b>01</b> Ask me about this page</div></div>
       <div className="aw-assistant-context"><span>CURRENT LOCATION</span><strong>{guide[0]}</strong></div>
       <div className="aw-chat-messages custom-scroll" ref={scrollRef}>
         {messages.map((message, index) => <div key={index} className={"aw-message-row " + (message.role === "user" ? "user" : "assistant")}>
