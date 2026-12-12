@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BlurText from "./BlurText";
+import AWAssistant from "./AWAssistant";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -105,7 +106,7 @@ export default function Hero() {
           </p>
         </div>
       </div>
-
+      <AWAssistant />
     </section>
   );
 }
