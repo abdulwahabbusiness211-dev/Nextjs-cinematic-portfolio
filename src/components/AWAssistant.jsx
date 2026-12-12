@@ -51,7 +51,6 @@ export default function AWAssistant() {
   const audioUnlockedRef = useRef(false);
   const pendingGuideRef = useRef("");
   const speakRef = useRef(null);
-  speakRef.current = speak;
 
   const speak = useCallback((text) => {
     if (!window.speechSynthesis || !text) return;
@@ -69,6 +68,7 @@ export default function AWAssistant() {
     if (voice) utterance.voice = voice;
     window.speechSynthesis.speak(utterance);
   }, [preference]);
+  speakRef.current = speak;
 
   useEffect(() => {
     setVoiceSupported(Boolean(window.SpeechRecognition || window.webkitSpeechRecognition));
