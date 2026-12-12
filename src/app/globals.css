@@ -299,3 +299,29 @@ html::-webkit-scrollbar { display: none; }
   .sweep-card::after { display: none; }
   .work-project, .studio-card, .ap-card { transition: none !important; }
 }
+
+
+/* Cinematic portrait background */
+.portrait-kenburns {
+  transform: scale(1.035);
+  animation: portrait-kenburns 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.portrait-light-sweep {
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 174, 92, .10) 49%, transparent 63%);
+  background-size: 220% 100%;
+  mix-blend-mode: screen;
+  opacity: .5;
+  animation: portrait-light-sweep 13s ease-in-out infinite;
+}
+@keyframes portrait-kenburns {
+  0% { transform: scale(1.035) translate3d(0, 0, 0); }
+  100% { transform: scale(1.12) translate3d(-1.2%, -1.1%, 0); }
+}
+@keyframes portrait-light-sweep {
+  0%, 100% { background-position: 130% 0; opacity: .15; }
+  50% { background-position: -30% 0; opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-kenburns, .portrait-light-sweep { animation: none; }
+}
