@@ -32,6 +32,8 @@ export default function AWAssistant() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [liveActive, setLiveActive] = useState(false);
+  const [liveConnecting, setLiveConnecting] = useState(false);
   const [listening, setListening] = useState(false);
   const [preference, setPreference] = useState("Auto");
   const [voiceEnabled, setVoiceEnabled] = useState(false);
@@ -41,6 +43,10 @@ export default function AWAssistant() {
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
   const recognitionRef = useRef(null);
+  const peerRef = useRef(null);
+  const streamRef = useRef(null);
+  const channelRef = useRef(null);
+  const audioRef = useRef(null);
   const mountedRef = useRef(false);
 
   const speak = useCallback((text) => {
@@ -86,6 +92,92 @@ export default function AWAssistant() {
 
   useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; }, [messages, busy, open]);
   useEffect(() => { if (open) window.setTimeout(() => inputRef.current?.focus(), 180); }, [open]);
+
+  const stopLiveVoice = useCallback(() => {
+    try { channelRef.current?.close?.(); } catch {}
+    try { peerRef.current?.close?.(); } catch {}
+    streamRef.current?.getTracks?.().forEach((track) => track.stop());
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.srcObject = null;
+    }
+    channelRef.current = null;
+    peerRef.current = null;
+    streamRef.current = null;
+    audioRef.current = null;
+    setLiveActive(false);
+    setLiveConnecting(false);
+    setSpeaking(false);
+  }, []);
+
+  const startLiveVoice = useCallback(async () => {
+    if (liveActive || liveConnecting) { stopLiveVoice(); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) {
+      setNotice("Live voice needs a modern browser with microphone access. Please use Chrome on HTTPS.");
+      return;
+    }
+    setLiveConnecting(true);
+    setNotice("");
+    window.speechSynthesis?.cancel?.();
+    try {
+      const tokenResponse = await fetch("/api/assistant/voice-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ page: pathname })
+      });
+      const tokenData = await tokenResponse.json();
+      if (!tokenResponse.ok || !tokenData.value) throw new Error(tokenData.error || "Live voice is not configured yet.");
+
+      const peer = new RTCPeerConnection();
+      peerRef.current = peer;
+      const remoteAudio = new Audio();
+      remoteAudio.autoplay = true;
+      audioRef.current = remoteAudio;
+      peer.ontrack = (event) => {
+        remoteAudio.srcObject = event.streams[0];
+        remoteAudio.play().catch(() => setNotice("Tap the page once to allow audio playback."));
+      };
+      const media = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = media;
+      media.getTracks().forEach((track) => peer.addTrack(track, media));
+
+      const channel = peer.createDataChannel("oai-events");
+      channelRef.current = channel;
+      channel.onopen = () => { setLiveActive(true); setLiveConnecting(false); setNotice(""); };
+      channel.onmessage = (event) => {
+        try {
+          const payload = JSON.parse(event.data);
+          if (payload.type === "conversation.item.input_audio_transcription.completed" && payload.transcript) {
+            setMessages((current) => [...current, { role: "user", content: payload.transcript, page: pathname }]);
+          }
+          if (payload.type === "response.output_audio_transcript.done" && payload.transcript) {
+            setMessages((current) => [...current, { role: "assistant", content: payload.transcript, page: pathname }]);
+          }
+          if (payload.type === "response.output_audio.delta" || payload.type === "response.created") setSpeaking(true);
+          if (payload.type === "response.done") setSpeaking(false);
+        } catch {}
+      };
+      peer.onconnectionstatechange = () => {
+        if (peer.connectionState === "failed") {
+          setNotice("The live voice connection dropped. Please start it again.");
+          stopLiveVoice();
+        }
+      };
+
+      const offer = await peer.createOffer();
+      await peer.setLocalDescription(offer);
+      const sdpResponse = await fetch("https://api.openai.com/v1/realtime/calls", {
+        method: "POST",
+        body: offer.sdp,
+        headers: { Authorization: "Bearer " + tokenData.value, "Content-Type": "application/sdp" }
+      });
+      if (!sdpResponse.ok) throw new Error("The live voice service couldn't establish a connection.");
+      await peer.setRemoteDescription({ type: "answer", sdp: await sdpResponse.text() });
+    } catch (error) {
+      stopLiveVoice();
+      setNotice(error.message || "Couldn't start live voice. Check microphone permission and try again.");
+    }
+  }, [liveActive, liveConnecting, pathname, stopLiveVoice]);
 
   const sendMessage = useCallback(async (raw) => {
     const text = (raw || input).trim();
@@ -146,7 +238,7 @@ export default function AWAssistant() {
     } catch { setListening(false); setNotice("Couldn't start the microphone. Check browser permissions."); }
   };
 
-  const closePanel = () => { setOpen(false); recognitionRef.current?.stop?.(); setListening(false); };
+  const closePanel = () => { setOpen(false); recognitionRef.current?.stop?.(); stopLiveVoice(); setListening(false); };
 
   return <>
     <div className="aw-assistant-anchor" aria-live="polite">
@@ -158,9 +250,9 @@ export default function AWAssistant() {
     {open && <section className="aw-assistant-panel" role="dialog" aria-label="AW AI portfolio assistant">
       <header className="aw-assistant-header">
         <div className="aw-header-identity"><span className="aw-header-mark">AW<span>.</span></span><span><strong>AW AI</strong><small>YOUR PORTFOLIO GUIDE</small></span></div>
-        <div className="aw-header-actions"><button className={"aw-voice-toggle" + (voiceEnabled ? " active" : "")} onClick={toggleVoice}>{voiceEnabled ? "◖ VOICE ON" : "◗ VOICE"}</button><button className="aw-close-button" onClick={closePanel} aria-label="Close assistant">×</button></div>
+        <div className="aw-header-actions"><button className={"aw-live-button" + (liveActive ? " active" : "")} onClick={startLiveVoice} disabled={liveConnecting}>{liveConnecting ? "CONNECTING…" : liveActive ? "END LIVE" : "LIVE VOICE"}</button><button className={"aw-voice-toggle" + (voiceEnabled ? " active" : "")} onClick={toggleVoice}>{voiceEnabled ? "◖ GUIDE ON" : "◗ GUIDE"}</button><button className="aw-close-button" onClick={closePanel} aria-label="Close assistant">×</button></div>
       </header>
-      <div className="aw-avatar-stage"><div className="aw-avatar-orbit aw-orbit-one" /><div className="aw-avatar-orbit aw-orbit-two" /><AvatarScene speaking={speaking || busy || listening} /><div className="aw-avatar-caption"><i className="aw-online-dot" /> AW · DIGITAL GUIDE <span>/</span> {busy ? "THINKING" : listening ? "LISTENING" : "ONLINE"}</div><div className="aw-avatar-intro"><b>01</b> Ask me about this page</div></div>
+      <div className="aw-avatar-stage"><div className="aw-avatar-orbit aw-orbit-one" /><div className="aw-avatar-orbit aw-orbit-two" /><AvatarScene speaking={speaking || busy || listening} /><div className="aw-avatar-caption"><i className="aw-online-dot" /> AW · DIGITAL GUIDE <span>/</span> {liveConnecting ? "CONNECTING" : liveActive ? "LIVE VOICE" : busy ? "THINKING" : listening ? "LISTENING" : "ONLINE"}</div><div className="aw-avatar-intro"><b>01</b> Ask me about this page</div></div>
       <div className="aw-assistant-context"><span>CURRENT LOCATION</span><strong>{guide[0]}</strong></div>
       <div className="aw-chat-messages custom-scroll" ref={scrollRef}>
         {messages.map((message, index) => <div key={index} className={"aw-message-row " + (message.role === "user" ? "user" : "assistant")}>
@@ -174,7 +266,7 @@ export default function AWAssistant() {
         <div className="aw-composer-tools"><label>LANGUAGE <select value={preference} onChange={(event) => setPreference(event.target.value)} aria-label="Voice language"><option>Auto</option><option>English</option><option>Urdu</option></select></label><span>ENGLISH · اردو</span></div>
         <form className="aw-input-row" onSubmit={(event) => { event.preventDefault(); sendMessage(); }}>
           <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask me anything..." aria-label="Ask AW AI a question" maxLength={1200} disabled={busy} />
-          <button type="button" className={"aw-mic-button" + (listening ? " listening" : "")} onClick={startListening} aria-label={listening ? "Stop listening" : "Start voice input"} disabled={busy}>{listening ? "■" : "◉"}</button>
+          <button type="button" className={"aw-mic-button" + (listening ? " listening" : "")} onClick={startListening} aria-label={listening ? "Stop listening" : "Start voice input"} disabled={busy || liveActive}>{listening ? "■" : "◉"}</button>
           <button type="submit" className="aw-send-button" disabled={!input.trim() || busy} aria-label="Send message">↗</button>
         </form>
         <p className="aw-assistant-disclaimer">{voiceSupported ? "Voice input needs browser support and microphone permission." : "Voice input isn't supported in this browser. Text chat is available."}</p>
