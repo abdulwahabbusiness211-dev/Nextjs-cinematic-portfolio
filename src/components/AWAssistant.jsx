@@ -26,7 +26,6 @@ export default function AWAssistant() {
   const guide = guideFor(pathname);
   const [speaking, setSpeaking] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
-  const [gesture, setGesture] = useState("welcome");
   const [bubble, setBubble] = useState(guide[1]);
   const [questionOpen, setQuestionOpen] = useState(false);
   const [question, setQuestion] = useState("");
@@ -48,12 +47,12 @@ export default function AWAssistant() {
     utterance.rate = .94;
     utterance.pitch = 1.02;
     utterance.onstart = () => setSpeaking(true);
-    utterance.onend = () => { setSpeaking(false); setGesture("present"); };
+    utterance.onend = () => { setSpeaking(false); };
     utterance.onerror = () => { setSpeaking(false); };
     const voices = window.speechSynthesis.getVoices();
     const match = voices.find(v => v.lang?.toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang?.toLowerCase().startsWith(lang.slice(0,2)));
     if (match) utterance.voice = match;
-    setGesture("present");
+   
     window.speechSynthesis.speak(utterance);
   }, [voiceEnabled, language]);
   speakRef.current = speak;
@@ -76,7 +75,6 @@ export default function AWAssistant() {
 
   useEffect(() => {
     setBubble(guide[1]);
-    setGesture(pathname === "/" ? "welcome" : "present");
     if (voiceEnabled) {
       if (audioUnlocked.current) speak(guide[1]);
       else pendingSpeech.current = guide[1];
@@ -86,7 +84,7 @@ export default function AWAssistant() {
   const ask = async (raw) => {
     const message = (raw || question).trim();
     if (!message || busy) return;
-    setBusy(true); setNotice(""); setQuestion(""); setGesture("listen");
+    setBusy(true); setNotice(""); setQuestion("");
     setBubble("Let me think that through and explain it to you…");
     if (voiceEnabled) window.speechSynthesis?.cancel?.();
     try {
@@ -99,12 +97,12 @@ export default function AWAssistant() {
       if (!response.ok) throw new Error(data.error || "The guide couldn't connect right now.");
       const answer = data.reply || "I don't have an answer for that just yet.";
       setBubble(answer);
-      setGesture("present");
+     
       if (voiceEnabled) speak(answer);
     } catch (error) {
       const fallback = error.message || "Something went wrong. Please try again.";
       setNotice(fallback); setBubble("I couldn't connect to my answer service just now. You can still explore the page.");
-      setGesture("present");
+     
     } finally { setBusy(false); }
   };
 
@@ -121,7 +119,7 @@ export default function AWAssistant() {
   };
 
   const toggleMic = () => {
-    if (listening) { recognition.current?.stop?.(); setListening(false); setGesture("present"); return; }
+    if (listening) { recognition.current?.stop?.(); setListening(false); return; }
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Recognition) { setNotice("Voice input isn't supported in this browser. Try Chrome."); return; }
     try {
@@ -129,12 +127,12 @@ export default function AWAssistant() {
       const instance = new Recognition();
       instance.lang = language === "Urdu" ? "ur-PK" : "en-US";
       instance.interimResults = false; instance.continuous = false; instance.maxAlternatives = 1;
-      instance.onstart = () => { setListening(true); setGesture("listen"); setNotice(""); setBubble("I'm listening. Go ahead…"); };
+      instance.onstart = () => { setListening(true); setNotice(""); setBubble("I'm listening. Go ahead…"); };
       instance.onresult = (event) => { const transcript = event.results?.[0]?.[0]?.transcript; if (transcript) ask(transcript); };
-      instance.onerror = (event) => { setListening(false); setGesture("present"); if (event.error !== "aborted") setNotice(event.error === "not-allowed" ? "Please allow microphone access." : "I couldn't hear that clearly. Try again."); };
-      instance.onend = () => { setListening(false); setGesture("present"); };
+      instance.onerror = (event) => { setListening(false); if (event.error !== "aborted") setNotice(event.error === "not-allowed" ? "Please allow microphone access." : "I couldn't hear that clearly. Try again."); };
+      instance.onend = () => { setListening(false); };
       recognition.current = instance; instance.start();
-    } catch { setListening(false); setGesture("present"); setNotice("Couldn't start the microphone. Check browser permissions."); }
+    } catch { setListening(false); setNotice("Couldn't start the microphone. Check browser permissions."); }
   };
 
   return <div className="aw-hero-companion" aria-label="Abdul Wahab interactive portfolio guide">
@@ -146,16 +144,11 @@ export default function AWAssistant() {
         <p>{bubble}</p>
         {notice && <small>{notice}</small>}
       </div>
-      <div className={"aw-companion-person" + (speaking ? " is-speaking" : "") + (listening ? " is-listening" : "") + " gesture-" + gesture}>
+      <div className={"aw-companion-person" + (speaking ? " is-speaking" : "")}>
         <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/88aa5cf4-c63d-4d9a-a573-8d69ec40cea9.png" alt="Portrait of Abdul Wahab in a black suit and glasses" />
-        <span className="aw-companion-hand aw-companion-hand-left" aria-hidden="true">✧</span>
-        <span className="aw-companion-hand aw-companion-hand-right" aria-hidden="true">✧</span>
       </div>
       <div className="aw-companion-controls">
         <button type="button" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
-        <button type="button" className={gesture === "present" ? "active" : ""} aria-pressed={gesture === "present"} onClick={() => setGesture("present")} aria-label="Presenter pose">PRESENT</button>
-        <button type="button" className={gesture === "welcome" ? "active" : ""} aria-pressed={gesture === "welcome"} onClick={() => setGesture("welcome")} aria-label="Wave pose">WAVE</button>
-        <button type="button" className={gesture === "point" ? "active" : ""} aria-pressed={gesture === "point"} onClick={() => setGesture("point")} aria-label="Pointing pose">POINT</button>
         <button type="button" className={listening ? "active" : ""} onClick={toggleMic} aria-label={listening ? "Stop listening" : "Ask by voice"}>{listening ? "■" : "◉"}</button>
         <button type="button" className={voiceEnabled ? "active" : ""} onClick={toggleVoice}>{voiceEnabled ? "VOICE ON" : "VOICE OFF"}</button>
         <select value={language} onChange={e => setLanguage(e.target.value)} aria-label="Guide language"><option>Auto</option><option>English</option><option>Urdu</option></select>
