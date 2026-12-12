@@ -6,7 +6,7 @@ import ProjectsPage from "../../views/projects";
 export const metadata = {
   title: "Projects — Abdul Wahab",
   description: "Ten selected website concepts and digital projects by Abdul Wahab across hospitality, construction, real estate, fashion, AI, healthcare, automotive, creative and education.",
-  alternates: { canonical: "https://abdul-wahab-cinematic-portfolio-abdulwahabbusiness211-3898.vercel.app/projects" },
+  alternates: { canonical: "https://abdulwahab-portfolio.vercel.app/projects" },
   openGraph: { title: "Projects — Abdul Wahab", description: "Selected digital projects and website concepts by Abdul Wahab, across hospitality, construction, real estate, fashion, AI, healthcare, automotive, creative and education." },
 };
 
