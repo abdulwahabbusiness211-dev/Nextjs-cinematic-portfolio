@@ -36,7 +36,7 @@ export default function AWAssistant() {
   const [liveConnecting, setLiveConnecting] = useState(false);
   const [listening, setListening] = useState(false);
   const [preference, setPreference] = useState("Auto");
-  const [voiceEnabled, setVoiceEnabled] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [voiceSupported, setVoiceSupported] = useState(true);
   const [notice, setNotice] = useState("");
   const [nudge, setNudge] = useState(false);
@@ -48,6 +48,10 @@ export default function AWAssistant() {
   const channelRef = useRef(null);
   const audioRef = useRef(null);
   const mountedRef = useRef(false);
+  const audioUnlockedRef = useRef(false);
+  const pendingGuideRef = useRef("");
+  const speakRef = useRef(null);
+  speakRef.current = speak;
 
   const speak = useCallback((text) => {
     if (!window.speechSynthesis || !text) return;
@@ -84,11 +88,28 @@ export default function AWAssistant() {
     setNudge(true);
     const timer = window.setTimeout(() => setNudge(false), 6500);
     if (voiceEnabled) {
-      const speechTimer = window.setTimeout(() => speak(guide[1]), 550);
-      return () => { window.clearTimeout(timer); window.clearTimeout(speechTimer); };
+      if (audioUnlockedRef.current) speak(guide[1]);
+      else pendingGuideRef.current = guide[1];
     }
     return () => window.clearTimeout(timer);
   }, [pathname, guide[1], voiceEnabled, speak]);
+
+  useEffect(() => {
+    const unlockAndGuide = () => {
+      audioUnlockedRef.current = true;
+      const pending = pendingGuideRef.current;
+      if (pending) {
+        pendingGuideRef.current = "";
+        speakRef.current?.(pending);
+      }
+    };
+    window.addEventListener("pointerdown", unlockAndGuide, { once: true, capture: true });
+    window.addEventListener("keydown", unlockAndGuide, { once: true, capture: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlockAndGuide, true);
+      window.removeEventListener("keydown", unlockAndGuide, true);
+    };
+  }, []);
 
   useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; }, [messages, busy, open]);
   useEffect(() => { if (open) window.setTimeout(() => inputRef.current?.focus(), 180); }, [open]);
