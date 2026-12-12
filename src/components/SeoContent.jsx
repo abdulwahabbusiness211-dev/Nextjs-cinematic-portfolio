@@ -12,10 +12,16 @@ export default function SeoContent() {
       <section aria-label="Selected projects">
         <h2>Selected Projects</h2>
         <ul>
-          <li>CDAO–2027 — a digital artifact olympiad platform for CASPAM / BZU Multan.</li>
-          <li>VELORA — a luxury restaurant website concept.</li>
-          <li>Summit Roofing — a service-business website concept.</li>
-          <li>Personal Portfolio — a cinematic web portfolio exploring interaction and digital storytelling.</li>
+          <li>VELORA — a restaurant website concept.</li>
+          <li>Summit Roofing — a roofing business website concept.</li>
+          <li>AUREL Estates — a real estate website concept.</li>
+          <li>Maison Élan — a fashion storefront concept.</li>
+          <li>NOVA AI — an AI product and SaaS website concept.</li>
+          <li>SOLÉA Resorts — a luxury hospitality website concept.</li>
+          <li>VITALIS — a healthcare website concept.</li>
+          <li>APEX Automotive — an automotive showcase website concept.</li>
+          <li>FRAME Studio — a creative agency website concept.</li>
+          <li>CDAO–2027 — a digital artifact olympiad initiative for CASPAM / BZU Multan.</li>
         </ul>
       </section>
       <section aria-label="Skills and interests">
