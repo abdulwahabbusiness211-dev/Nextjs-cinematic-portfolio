@@ -139,7 +139,7 @@ export default function AWAssistant() {
     } catch { setListening(false); setGesture("present"); setNotice("Couldn't start the microphone. Check browser permissions."); }
   };
 
-  return <section className="aw-human-guide" aria-label="Meet Abdul's interactive portfolio guide">
+  return <section className="aw-human-guide aw-guide-v2" aria-label="Meet Abdul's interactive portfolio guide">
     <div className="aw-guide-copy">
       <span className="aw-guide-eyebrow"><i/> AW · YOUR PORTFOLIO GUIDE</span>
       <div className="aw-guide-copy-grid">
@@ -161,7 +161,7 @@ export default function AWAssistant() {
         </div>
         <div className={"aw-human-stage" + (speaking ? " is-speaking" : "") + (listening ? " is-listening" : "")}>
           <div className="aw-human-aura"/><div className="aw-human-orbit"/>
-          <img className={"aw-presenter-image gesture-" + gesture} src="/aw-presenter.webp.svg" alt="Animated portrait of Abdul Wahab in a black suit and glasses" />
+          <AvatarScene speaking={speaking} gesture={gesture} />
           <span className="aw-human-floor"/>
           <span className="aw-presenter-caption">ABDUL WAHAB <i/></span>
         </div>
