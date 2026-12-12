@@ -68,7 +68,7 @@ export default function AWAssistant() {
 
   useEffect(() => {
     setVoiceSupported(Boolean(window.SpeechRecognition || window.webkitSpeechRecognition));
-    try { setVoiceEnabled(window.localStorage.getItem("aw-ai-voice-enabled") === "true"); } catch {}
+    try { setVoiceEnabled(window.localStorage.getItem("aw-ai-voice-enabled") !== "false"); } catch { setVoiceEnabled(true); }
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
@@ -250,7 +250,7 @@ export default function AWAssistant() {
     {open && <section className="aw-assistant-panel" role="dialog" aria-label="AW AI portfolio assistant">
       <header className="aw-assistant-header">
         <div className="aw-header-identity"><span className="aw-header-mark">AW<span>.</span></span><span><strong>AW AI</strong><small>YOUR PORTFOLIO GUIDE</small></span></div>
-        <div className="aw-header-actions"><button className={"aw-live-button" + (liveActive ? " active" : "")} onClick={startLiveVoice} disabled={liveConnecting}>{liveConnecting ? "CONNECTING…" : liveActive ? "END LIVE" : "LIVE VOICE"}</button><button className={"aw-voice-toggle" + (voiceEnabled ? " active" : "")} onClick={toggleVoice}>{voiceEnabled ? "◖ GUIDE ON" : "◗ GUIDE"}</button><button className="aw-close-button" onClick={closePanel} aria-label="Close assistant">×</button></div>
+        <div className="aw-header-actions"><button className={"aw-live-button" + (liveActive ? " active" : "")} onClick={startLiveVoice} disabled={liveConnecting}>{liveConnecting ? "CONNECTING…" : liveActive ? "END LIVE" : "LIVE VOICE"}</button><button className={"aw-voice-toggle" + (voiceEnabled ? " active" : "")} onClick={toggleVoice} aria-label={voiceEnabled ? "Turn assistant voice off" : "Turn assistant voice on"} title={voiceEnabled ? "Mute spoken replies" : "Enable spoken replies"}>{voiceEnabled ? "◖ VOICE ON" : "◗ VOICE OFF"}</button><button className="aw-close-button" onClick={closePanel} aria-label="Close assistant">×</button></div>
       </header>
       <div className="aw-avatar-stage"><div className="aw-avatar-orbit aw-orbit-one" /><div className="aw-avatar-orbit aw-orbit-two" /><AvatarScene speaking={speaking || busy || listening} /><div className="aw-avatar-caption"><i className="aw-online-dot" /> AW · DIGITAL GUIDE <span>/</span> {liveConnecting ? "CONNECTING" : liveActive ? "LIVE VOICE" : busy ? "THINKING" : listening ? "LISTENING" : "ONLINE"}</div><div className="aw-avatar-intro"><b>01</b> Ask me about this page</div></div>
       <div className="aw-assistant-context"><span>CURRENT LOCATION</span><strong>{guide[0]}</strong></div>
