@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import NewsletterPopup from "@/components/NewsletterPopup";
 import PageTransition from "@/components/PageTransition";
 import AWAssistant from "@/components/AWAssistant";
+import CursorSpotlight from "@/components/CursorSpotlight";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const playfair = Playfair_Display({
@@ -140,6 +141,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <PageTransition />
+        <CursorSpotlight />
         <TrackVisit />
         <div className="bottom-blur" aria-hidden="true" />
         {children}
