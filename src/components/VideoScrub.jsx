@@ -313,7 +313,7 @@ export default function VideoScrub() {
         <div 
           className="absolute inset-0 w-full h-full opacity-60"
           style={{
-            backgroundImage: "url('"+imageUrl+"')",
+            backgroundImage: "url('"https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/88aa5cf4-c63d-4d9a-a573-8d69ec40cea9.png"')",
             backgroundSize: "cover",
             backgroundPosition: "center top",
           }}
