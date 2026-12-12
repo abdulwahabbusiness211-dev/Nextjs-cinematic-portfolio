@@ -139,29 +139,33 @@ export default function AWAssistant() {
     } catch { setListening(false); setGesture("present"); setNotice("Couldn't start the microphone. Check browser permissions."); }
   };
 
-  return <div className="aw-human-guide" aria-live="polite">
-    <div className="aw-guide-bubble">
+  return <section className="aw-human-guide" aria-label="Meet Abdul's interactive portfolio guide">
+    <div className="aw-guide-copy">
       <span className="aw-guide-eyebrow"><i/> AW · YOUR PORTFOLIO GUIDE</span>
-      <strong>{busy ? "One moment…" : guide[0]}</strong>
-      <p>{bubble}</p>
-      {notice && <small className="aw-guide-notice">{notice}</small>}
-      <span className="aw-guide-tail"/>
+      <div className="aw-guide-copy-grid">
+        <div className="aw-guide-message">
+          <p className="aw-guide-kicker">A PERSONAL INTRODUCTION</p>
+          <h2>{busy ? "One moment…" : guide[0]}</h2>
+          <p className="aw-guide-text">{bubble}</p>
+          {notice && <small className="aw-guide-notice">{notice}</small>}
+          <div className="aw-human-controls">
+            <button type="button" className="aw-guide-control aw-guide-ask" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
+            <button type="button" className={"aw-guide-control aw-guide-mic" + (listening ? " active" : "")} onClick={toggleMic} aria-label={listening ? "Stop listening" : "Ask by voice"}>{listening ? "■" : "◉"}</button>
+            <button type="button" className={"aw-guide-control aw-guide-voice" + (voiceEnabled ? " active" : "")} onClick={toggleVoice} aria-label={voiceEnabled ? "Mute guide voice" : "Enable guide voice"}>{voiceEnabled ? "VOICE ON" : "VOICE OFF"}</button>
+            <select value={language} onChange={e => setLanguage(e.target.value)} aria-label="Guide language"><option>Auto</option><option>English</option><option>Urdu</option></select>
+          </div>
+          {questionOpen && <form className="aw-guide-question" onSubmit={e => { e.preventDefault(); ask(); }}>
+            <input value={question} onChange={e => setQuestion(e.target.value)} placeholder="Ask about this page…" maxLength={1000} aria-label="Ask AW a question"/>
+            <button type="submit" disabled={!question.trim() || busy}>SEND ↗</button>
+          </form>}
+        </div>
+        <div className={"aw-human-stage" + (speaking ? " is-speaking" : "") + (listening ? " is-listening" : "")}>
+          <div className="aw-human-aura"/><div className="aw-human-orbit"/>
+          <img className={"aw-presenter-image gesture-" + gesture} src="/aw-presenter.webp.svg" alt="Animated portrait of Abdul Wahab in a black suit and glasses" />
+          <span className="aw-human-floor"/>
+          <span className="aw-presenter-caption">ABDUL WAHAB <i/></span>
+        </div>
+      </div>
     </div>
-    <div className={"aw-human-stage" + (speaking ? " is-speaking" : "") + (listening ? " is-listening" : "")}>
-      <div className="aw-human-aura"/>
-      <div className="aw-human-orbit"/>
-      <AvatarScene speaking={speaking || busy || listening} gesture={gesture}/>
-      <span className="aw-human-floor"/>
-    </div>
-    <div className="aw-human-controls">
-      <button type="button" className="aw-guide-control aw-guide-ask" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
-      <button type="button" className={"aw-guide-control aw-guide-mic" + (listening ? " active" : "")} onClick={toggleMic} aria-label={listening ? "Stop listening" : "Ask by voice"}>{listening ? "■" : "◉"}</button>
-      <button type="button" className={"aw-guide-control aw-guide-voice" + (voiceEnabled ? " active" : "")} onClick={toggleVoice} aria-label={voiceEnabled ? "Mute guide voice" : "Enable guide voice"}>{voiceEnabled ? "VOICE ON" : "VOICE OFF"}</button>
-      <select value={language} onChange={e => setLanguage(e.target.value)} aria-label="Guide language"><option>Auto</option><option>English</option><option>Urdu</option></select>
-    </div>
-    {questionOpen && <form className="aw-guide-question" onSubmit={e => { e.preventDefault(); ask(); }}>
-      <input value={question} onChange={e => setQuestion(e.target.value)} placeholder="Ask about this page…" maxLength={1000} aria-label="Ask AW a question"/>
-      <button type="submit" disabled={!question.trim() || busy}>SEND ↗</button>
-    </form>}
-  </div>;
+  </section>
 }
