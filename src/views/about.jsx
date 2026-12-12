@@ -67,7 +67,7 @@ export default function AboutPage() {
           <span className="block ghost">{HEADING.line3}</span>
         </h1>
 
-        <div className="ap-card flex justify-center my-6">
+        <div className="ap-card sweep-card flex justify-center my-6">
           <ProfileCard
             name="Abdul Wahab"
             title="Student · Digital Creator"
@@ -139,7 +139,7 @@ export default function AboutPage() {
         {/* Top: Card and Bio Grid */}
         <div className="grid grid-cols-[1fr_1.1fr] gap-16 items-start">
           {/* Left: Interactive Studio Card (Sticky) */}
-          <div className="ap-card flex justify-center items-start sticky top-[15vh]">
+          <div className="ap-card sweep-card flex justify-center items-start sticky top-[15vh]">
             <ProfileCard
               name="Abdul Wahab"
               title="Student · Digital Creator"
