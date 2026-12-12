@@ -148,14 +148,14 @@ export default function AWAssistant() {
       </div>
       <div className={"aw-companion-person" + (speaking ? " is-speaking" : "") + (listening ? " is-listening" : "") + " gesture-" + gesture}>
         <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/88aa5cf4-c63d-4d9a-a573-8d69ec40cea9.png" alt="Portrait of Abdul Wahab in a black suit and glasses" />
-        <span className="aw-companion-hand aw-companion-hand-left">✧</span>
-        <span className="aw-companion-hand aw-companion-hand-right">✧</span>
+        <span className="aw-companion-hand aw-companion-hand-left" aria-hidden="true">✧</span>
+        <span className="aw-companion-hand aw-companion-hand-right" aria-hidden="true">✧</span>
       </div>
       <div className="aw-companion-controls">
         <button type="button" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
-        <button type="button" onClick={() => setGesture("present")} aria-label="Presenter pose">PRESENT</button>
-        <button type="button" onClick={() => setGesture("welcome")} aria-label="Wave pose">WAVE</button>
-        <button type="button" onClick={() => setGesture("point")} aria-label="Pointing pose">POINT</button>
+        <button type="button" className={gesture === "present" ? "active" : ""} aria-pressed={gesture === "present"} onClick={() => setGesture("present")} aria-label="Presenter pose">PRESENT</button>
+        <button type="button" className={gesture === "welcome" ? "active" : ""} aria-pressed={gesture === "welcome"} onClick={() => setGesture("welcome")} aria-label="Wave pose">WAVE</button>
+        <button type="button" className={gesture === "point" ? "active" : ""} aria-pressed={gesture === "point"} onClick={() => setGesture("point")} aria-label="Pointing pose">POINT</button>
         <button type="button" className={listening ? "active" : ""} onClick={toggleMic} aria-label={listening ? "Stop listening" : "Ask by voice"}>{listening ? "■" : "◉"}</button>
         <button type="button" className={voiceEnabled ? "active" : ""} onClick={toggleVoice}>{voiceEnabled ? "VOICE ON" : "VOICE OFF"}</button>
         <select value={language} onChange={e => setLanguage(e.target.value)} aria-label="Guide language"><option>Auto</option><option>English</option><option>Urdu</option></select>
