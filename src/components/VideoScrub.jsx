@@ -211,7 +211,7 @@ export default function VideoScrub() {
   }, [isMobile, mounted]);
 
   const SECTION_IMAGES = [
-    { id: null,              src: '/photo/hero.webp'    }, // default / hero
+    { id: null,              src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/f2b07557-73cf-442d-9622-4c560338c344.png'    }, // default / hero
     { id: 'about-section',  src: '/photo/about.webp'   },
     { id: 'work-section',   src: '/photo/project.webp' },
     { id: 'contact-section', src: '/photo/contact.webp' },
@@ -313,7 +313,7 @@ export default function VideoScrub() {
         <div 
           className="absolute inset-0 w-full h-full opacity-60"
           style={{
-            backgroundImage: "url('/photo/hero.webp')",
+            backgroundImage: "url('"+imageUrl+"')",
             backgroundSize: "cover",
             backgroundPosition: "center top",
           }}
@@ -358,20 +358,24 @@ export default function VideoScrub() {
     );
   }
 
-  // Desktop: Full scroll-scrubbing video experience
+  // Desktop: cinematic portrait layer with gentle Ken Burns motion.
   return (
-    <div className="fixed inset-0 z-0 bg-[#0a0a0a]">
-      <video ref={fwdRef} src="/videos/optimized.mp4" poster="/photo/hero.webp"
-        className={cls} style={{ ...sty, opacity: 1 }}
-        muted playsInline preload="metadata"
-        aria-hidden="true" suppressHydrationWarning />
-      <video ref={revRef} src="/videos/optimized-rev.mp4"
-        className={cls} style={{ ...sty, opacity: 0 }}
-        muted playsInline preload="none"
-        aria-hidden="true" suppressHydrationWarning />
+    <div className="fixed inset-0 z-0 overflow-hidden bg-[#080706]">
+      <div
+        className="absolute inset-0 portrait-kenburns"
+        style={{
+          backgroundImage: "url('https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/f2b07557-73cf-442d-9622-4c560338c344.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "center 24%",
+          backgroundRepeat: "no-repeat",
+        }}
+        role="img"
+        aria-label="Abdul Wahab portrait"
+      />
       <div className="absolute inset-0 bg-black/35" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/15 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20" />
+      <div className="absolute inset-0 portrait-light-sweep pointer-events-none" />
     </div>
   );
 }
