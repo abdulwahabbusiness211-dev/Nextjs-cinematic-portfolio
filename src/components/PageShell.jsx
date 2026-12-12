@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Cursor     from "./Cursor";
 import Navbar     from "./Navbar";
-import AWAssistant from "./AWAssistant";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +27,6 @@ export default function PageShell({ children }) {
       <Cursor />
       <Navbar />
       <div className="relative z-10">{children}</div>
-      <AWAssistant />
     </main>
   );
 }
