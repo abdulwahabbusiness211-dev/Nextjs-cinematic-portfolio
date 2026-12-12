@@ -48,17 +48,12 @@ export default function Hero() {
       className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-7 md:px-24 overflow-hidden"
     >
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <img
-          src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/88aa5cf4-c63d-4d9a-a573-8d69ec40cea9.png"
-          alt=""
-          fetchPriority="high"
-          className="portrait-kenburns absolute right-0 top-0 h-full w-full object-cover object-[center_18%] opacity-75 sm:w-[76%] sm:object-[center_20%] md:w-[68%] md:opacity-90"
-        />
+        <div className="absolute right-0 top-0 h-full w-full md:w-[70%] bg-[radial-gradient(ellipse_at_70%_45%,rgba(255,107,26,.14),transparent_55%)]" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/75 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/25" />
         <div className="portrait-light-sweep absolute inset-0" />
       </div>
-      <div className="relative z-10 max-w-5xl">
+      <div className="relative z-10 max-w-5xl md:max-w-[58%]">
         <p className="hero-label text-[10px] md:text-xs text-[#ff6b1a] tracking-[0.2em] uppercase font-bold mb-6">
           Student · Digital Creator · Developer
         </p>
