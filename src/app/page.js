@@ -76,7 +76,6 @@ export default function Home() {
       {/* scrollable sections */}
       <div className="relative z-10">
         <Hero />
-        <AWAssistant />
 
         {/* Direct homepage navigation to every main page */}
         <section aria-label="Explore the portfolio" className="relative z-20 px-6 md:px-20 py-20 md:py-28 bg-[#080808]">
