@@ -192,7 +192,18 @@ export default function AWAssistant() {
         body: offer.sdp,
         headers: { Authorization: "Bearer " + tokenData.value, "Content-Type": "application/sdp" }
       });
-      if (!sdpResponse.ok) throw new Error("The live voice service couldn't establish a connection.");
+      if (!sdpResponse.ok) {
+        const rawError = await sdpResponse.text();
+        let detail = "";
+        try {
+          const parsed = JSON.parse(rawError);
+          detail = parsed?.error?.message || parsed?.message || "";
+        } catch {
+          detail = rawError.replace(/\s+/g, " ").slice(0, 260);
+        }
+        console.error("AW Realtime WebRTC handshake rejected:", sdpResponse.status, detail);
+        throw new Error(`Live Voice connection rejected (HTTP ${sdpResponse.status})${detail ? ": " + detail : ". Please check Realtime access and project limits."}`);
+      }
       await peer.setRemoteDescription({ type: "answer", sdp: await sdpResponse.text() });
     } catch (error) {
       stopLiveVoice();
