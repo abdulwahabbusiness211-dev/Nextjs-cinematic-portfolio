@@ -4,7 +4,7 @@ import ContactPage from "@/views/contact";
 export const metadata = {
   title: "Contact Abdul Wahab",
   description: "Contact Abdul Wahab about web projects, digital experiences and creative technology.",
-  alternates: { canonical: "https://abdul-wahab-cinematic-portfolio-abdulwahabbusiness211-3898.vercel.app/contact" },
+  alternates: { canonical: "https://abdulwahab-portfolio-aw.vercel.app/contact" },
   openGraph: { title: "Contact Abdul Wahab", description: "Contact Abdul Wahab about web projects, digital experiences and creative technology." },
 };
 
