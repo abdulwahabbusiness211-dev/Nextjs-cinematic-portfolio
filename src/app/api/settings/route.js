@@ -17,6 +17,7 @@ async function isAdmin() {
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const key = searchParams.get('key');
+  if (!supabase) return NextResponse.json(null);
   let query = supabase.from('settings').select('*');
   if (key) query = query.eq('key', key).single();
   const { data } = await query;
@@ -27,6 +28,7 @@ export async function PATCH(request) {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (!supabase) return NextResponse.json({ error: 'Database is not configured.' }, { status: 503 });
   const { key, value } = await request.json();
   const { data, error } = await supabase
     .from('settings')
