@@ -17,6 +17,7 @@ async function isAdmin() {
 }
 
 export async function GET(request, { params }) {
+  if (!supabase) return NextResponse.json({ error: 'Database is not configured.' }, { status: 503 });
   const { id } = await params;
   const { data: work, error } = await supabase
     .from('works')
@@ -31,6 +32,7 @@ export async function PATCH(request, { params }) {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (!supabase) return NextResponse.json({ error: 'Database is not configured.' }, { status: 503 });
   const { id } = await params;
   const body = await request.json();
   const { data: work, error } = await supabase
@@ -47,6 +49,7 @@ export async function DELETE(request, { params }) {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (!supabase) return NextResponse.json({ error: 'Database is not configured.' }, { status: 503 });
   const { id } = await params;
   const { error } = await supabase.from('works').delete().eq('id', id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
