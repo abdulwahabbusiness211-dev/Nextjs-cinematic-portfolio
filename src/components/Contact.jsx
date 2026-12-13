@@ -18,6 +18,7 @@ export default function Contact({ standalone = false }) {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [status, setStatus] = useState('idle');
   const [honeypot, setHoneypot] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
   // Determine if the contact field looks like an email or a phone
   const handleContactChange = (e) => {
@@ -48,16 +49,33 @@ export default function Contact({ standalone = false }) {
     }
 
     setStatus('sending');
+    setErrorMessage('');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: form.name, email: form.contact, message: form.reason, website: honeypot }),
       });
-      setStatus(res.ok ? 'sent' : 'error');
-      if (res.ok) { setForm({ name: '', contact: '', reason: '' }); setPhoneNumber(''); }
+      if (res.ok) {
+        setStatus('sent');
+        setForm({ name: '', contact: '', reason: '' });
+        setPhoneNumber('');
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setStatus('error');
+        setErrorMessage(data.error || 'The website form is unavailable. You can email Abdul directly.');
+        if (res.status !== 429) {
+          const subject = encodeURIComponent('Portfolio enquiry from ' + form.name);
+          const body = encodeURIComponent('Name: ' + form.name + '\nReply email: ' + form.contact + '\n\nMessage:\n' + form.reason);
+          window.location.href = 'mailto:abdulwahabbusiness211@gmail.com?subject=' + subject + '&body=' + body;
+        }
+      }
     } catch {
       setStatus('error');
+      setErrorMessage('The website form could not connect. Your email app can send this message instead.');
+      const subject = encodeURIComponent('Portfolio enquiry from ' + form.name);
+      const body = encodeURIComponent('Name: ' + form.name + '\nReply email: ' + form.contact + '\n\nMessage:\n' + form.reason);
+      window.location.href = 'mailto:abdulwahabbusiness211@gmail.com?subject=' + subject + '&body=' + body;
     }
   };
 
@@ -145,6 +163,8 @@ export default function Contact({ standalone = false }) {
                 suppressHydrationWarning
                 type="button"
                 onClick={() => setContactType('phone')}
+                disabled={!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}
+                title={!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? 'WhatsApp is not configured' : 'Contact via WhatsApp'}
                 className={`flex-1 py-2 rounded-lg text-[10px] tracking-[0.2em] uppercase font-medium transition-all duration-200 ${
                   contactType === 'phone'
                     ? 'bg-[#25D366] text-black'
@@ -238,7 +258,7 @@ export default function Contact({ standalone = false }) {
             </div>
 
             {status === 'error' && (
-              <p role="alert" className="text-red-400 text-sm">Something went wrong. Please try again.</p>
+              <p role="alert" className="text-red-400 text-sm">{errorMessage || "Something went wrong. Please try again."}</p>
             )}
 
             {status === 'sent' ? (
