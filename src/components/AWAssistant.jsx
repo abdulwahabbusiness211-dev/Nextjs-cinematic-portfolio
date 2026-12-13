@@ -25,6 +25,7 @@ export default function AWAssistant() {
   const pathname = usePathname() || "/";
   const guide = guideFor(pathname);
   const [speaking, setSpeaking] = useState(false);
+  const [gesture, setGesture] = useState("present");
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [bubble, setBubble] = useState(guide[1]);
   const [questionOpen, setQuestionOpen] = useState(false);
@@ -145,8 +146,15 @@ export default function AWAssistant() {
         <p>{bubble}</p>
         {notice && <small>{notice}</small>}
       </div>
-      <div className={"aw-companion-person" + (speaking ? " is-speaking" : "")}>
+      <div className={"aw-companion-person gesture-" + gesture + (speaking ? " is-speaking" : "")}>
         <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/88aa5cf4-c63d-4d9a-a573-8d69ec40cea9.png" alt="Portrait of Abdul Wahab in a black suit and glasses" />
+      </div>
+      <div className="aw-companion-actions" aria-label="Avatar actions">
+        <button type="button" className={gesture === "present" ? "active" : ""} onClick={() => setGesture("present")}>PRESENT</button>
+        <button type="button" className={gesture === "welcome" ? "active" : ""} onClick={() => setGesture("welcome")}>WAVE</button>
+        <button type="button" className={gesture === "point" ? "active" : ""} onClick={() => setGesture("point")}>GESTURE</button>
+        <button type="button" className={gesture === "hologram" ? "active" : ""} onClick={() => setGesture("hologram")}>HOLOGRAM</button>
+        <button type="button" className={gesture === "turn" ? "active" : ""} onClick={() => setGesture("turn")}>360° TURN</button>
       </div>
       <div className="aw-companion-controls">
         <button type="button" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
