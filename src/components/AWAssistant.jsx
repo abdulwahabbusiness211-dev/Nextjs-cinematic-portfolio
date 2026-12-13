@@ -126,6 +126,7 @@ export default function AWAssistant() {
       window.speechSynthesis?.cancel?.();
       const instance = new Recognition();
       instance.lang = language === "Urdu" ? "ur-PK" : "en-US";
+      if (language === "Auto") setNotice("Voice input is using English. Select Urdu before speaking Urdu.");
       instance.interimResults = false; instance.continuous = false; instance.maxAlternatives = 1;
       instance.onstart = () => { setListening(true); setNotice(""); setBubble("I'm listening. Go ahead…"); };
       instance.onresult = (event) => { const transcript = event.results?.[0]?.[0]?.transcript; if (transcript) ask(transcript); };
