@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 const BASE = "https://abdulwahab-portfolio-aw.vercel.app";
+const CASE_STUDY_IDS = ["cdao-2027", "velora", "summit-roofing", "aurel-estates", "maison-elan", "nova-ai", "solea-resorts", "vitalis-healthcare", "apex-automotive", "frame-studio"];
 
 export default async function sitemap() {
   const staticPages = [
@@ -10,6 +11,7 @@ export default async function sitemap() {
     { url: `${BASE}/journey`,          lastModified: new Date(), changeFrequency: "monthly", priority: 0.7  },
     { url: `${BASE}/capabilities`,     lastModified: new Date(), changeFrequency: "monthly", priority: 0.7  },
     { url: `${BASE}/contact`,          lastModified: new Date(), changeFrequency: "yearly",  priority: 0.75 },
+    ...CASE_STUDY_IDS.map((id) => ({ url: `${BASE}/project/${id}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.65 })),
   ];
 
   let projectPages = [];
