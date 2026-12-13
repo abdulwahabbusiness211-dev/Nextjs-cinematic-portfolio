@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const PROJECTS = [
   {
     n: "01",
+    id: "cdao-2027",
     name: "CDAO–2027",
     type: "Digital Innovation · Own Initiative",
     desc: "A platform concept for turning real-world challenges into validated digital artifacts through research, mathematical thinking and software.",
@@ -19,6 +20,7 @@ const PROJECTS = [
   },
   {
     n: "02",
+    id: "velora",
     name: "VELORA",
     type: "Hospitality · Website Build",
     desc: "An immersive restaurant experience combining editorial food imagery, refined typography and a considered digital journey.",
@@ -29,6 +31,7 @@ const PROJECTS = [
   },
   {
     n: "03",
+    id: "summit-roofing",
     name: "Summit Roofing",
     type: "Construction · Website Concept",
     desc: "A service-led business website concept built around clear project presentation, strong trade imagery and a straightforward enquiry path.",
@@ -74,20 +77,21 @@ export default function Work() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6">
           {PROJECTS.map((project) => (
             <article key={project.n} className="work-project sweep-card group min-w-0">
-              <a href={project.href} target="_blank" rel="noopener noreferrer" className="block">
+              <Link href={`/project/${project.id}`} className="block" aria-label={`Read the ${project.name} case study`}>
                 <div className="relative aspect-[5/4] overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
                   <img src={project.image} alt={project.name + " — visual reference for the project"} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/10" />
                   <span className="absolute top-4 left-4 text-[10px] font-mono text-white/85 bg-black/55 backdrop-blur px-3 py-1.5 rounded-full">{project.n} / 03</span>
                   <span className="absolute top-4 right-4 text-[8px] uppercase tracking-[0.18em] text-white/80 bg-black/55 backdrop-blur px-3 py-1.5 rounded-full">{project.tag}</span>
-                  <span className="absolute bottom-4 right-4 text-[9px] uppercase tracking-[0.18em] text-white bg-black/65 backdrop-blur px-4 py-2 rounded-full">{project.action} ↗</span>
+                  <span className="absolute bottom-4 right-4 text-[9px] uppercase tracking-[0.18em] text-white bg-black/65 backdrop-blur px-4 py-2 rounded-full">View case study ↗</span>
                 </div>
                 <div className="pt-5 pb-6 border-b border-white/10">
                   <p className="text-[9px] text-[#ff6b1a] tracking-[0.25em] uppercase mb-2">{project.type}</p>
                   <h3 className="text-2xl md:text-[1.7rem] text-white font-black tracking-tight">{project.name}</h3>
                   <p className="mt-3 text-sm text-white/45 leading-relaxed">{project.desc}</p>
                 </div>
-              </a>
+              </Link>
+              <div className="pt-3 flex justify-end"><a href={project.href} target="_blank" rel="noopener noreferrer" className="text-[9px] uppercase tracking-[0.18em] text-white/35 hover:text-[#ff6b1a] transition-colors">Open live project ↗</a></div>
             </article>
           ))}
         </div>
