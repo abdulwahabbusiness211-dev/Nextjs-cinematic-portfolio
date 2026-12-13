@@ -7,7 +7,7 @@ import AWAssistant from "../../components/AWAssistant";
 export const metadata = {
   title: "Projects — Abdul Wahab",
   description: "Ten selected website concepts and digital projects by Abdul Wahab across hospitality, construction, real estate, fashion, AI, healthcare, automotive, creative and education.",
-  alternates: { canonical: "https://abdulwahab-portfolio.vercel.app/projects" },
+  alternates: { canonical: "https://abdulwahab-portfolio-aw.vercel.app/projects" },
   openGraph: { title: "Projects — Abdul Wahab", description: "Selected digital projects and website concepts by Abdul Wahab, across hospitality, construction, real estate, fashion, AI, healthcare, automotive, creative and education." },
 };
 
