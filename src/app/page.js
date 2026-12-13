@@ -23,6 +23,7 @@ export default function Home() {
   const footerRef   = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
       lerp: 0.1, // More responsive, less lag
       smoothWheel: true,
