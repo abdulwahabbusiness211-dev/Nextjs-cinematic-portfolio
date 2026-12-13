@@ -19,6 +19,7 @@ async function isAdmin() {
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const admin = await isAdmin();
+  if (!supabase) return NextResponse.json([]);
 
   let query = supabase
     .from('projects')
@@ -38,6 +39,7 @@ export async function POST(request) {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (!supabase) return NextResponse.json({ error: 'Database is not configured.' }, { status: 503 });
   const body = await request.json();
   const { data: project, error } = await supabase
     .from('projects')
