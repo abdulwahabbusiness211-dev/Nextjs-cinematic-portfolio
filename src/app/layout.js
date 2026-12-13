@@ -6,7 +6,7 @@ import PageTransition from "@/components/PageTransition";
 import CursorSpotlight from "@/components/CursorSpotlight";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const instrumentSerif = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument-serif", display: "swap" });
+const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument-serif", display: "swap" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-ibm-plex-mono", display: "swap" });
 
 const BASE = "https://abdulwahab-portfolio-aw.vercel.app";
