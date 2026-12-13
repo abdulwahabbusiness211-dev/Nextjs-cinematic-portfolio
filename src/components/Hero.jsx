@@ -65,10 +65,10 @@ export default function Hero() {
           style={{ fontSize: "clamp(2.8rem, 9vw, 8.8rem)" }}
         >
           <span className="block">{"HI, I'M".split("").map((char, index) => (
-            <span key={index} className="hero-letter inline-block">{char === " " ? "\\u00A0" : char}</span>
+            <span key={index} className="hero-letter inline-block">{char === " " ? "\u00A0" : char}</span>
           ))}</span>
           <span className="block text-[#f2eee7]">{"ABDUL WAHAB".split("").map((char, index) => (
-            <span key={index} className="hero-letter inline-block">{char === " " ? "\\u00A0" : char}</span>
+            <span key={index} className="hero-letter inline-block">{char === " " ? "\u00A0" : char}</span>
           ))}</span>
         </h1>
 
