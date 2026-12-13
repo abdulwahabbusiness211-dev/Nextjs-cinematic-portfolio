@@ -666,3 +666,44 @@ img, video { max-width: 100%; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* New spacious section-preview homepage — Imperial Gold / Arctic White / Emerald */
+.home-explore{padding:clamp(84px,11vw,150px) clamp(24px,8vw,132px);background:#f2f1eb;color:#17231d}
+.home-explore-head{max-width:1280px;margin:0 auto 58px;display:grid;grid-template-columns:1.2fr .65fr;gap:48px;align-items:end}
+.home-kicker,.home-preview-kicker{font-family:var(--font-ibm-plex-mono),monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9b8051}
+.home-explore-head h2{margin:18px 0 0;font-family:var(--font-instrument-serif),Georgia,serif;font-size:clamp(52px,7vw,100px);line-height:.94;letter-spacing:-.045em;color:#17231d}
+.home-explore-head h2 em{font-weight:400;color:#0b654c}
+.home-explore-intro{max-width:390px;margin:0 0 5px;color:#647168;font-size:15px;line-height:1.85}
+.home-preview-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.home-preview-card{min-height:285px;padding:27px 27px 24px;border:1px solid #d8d7ce;border-radius:3px;background:linear-gradient(145deg,#fbfaf5,#eae9e1);display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.16,1,.3,1),box-shadow .55s,border-color .35s}
+.home-preview-card:hover{transform:translateY(-7px);border-color:#b89a62;box-shadow:0 24px 55px #1b39241a}
+.home-preview-top{display:flex;justify-content:space-between;color:#9c8a68;font:10px var(--font-ibm-plex-mono),monospace;letter-spacing:.16em}
+.home-preview-top span:last-child{font-size:20px;color:#0b654c;transition:transform .3s}
+.home-preview-card:hover .home-preview-top span:last-child{transform:translate(4px,-4px)}
+.home-preview-kicker{margin:30px 0 10px;font-size:8px;color:#8a806c}
+.home-preview-card h3{margin:0;color:#1d2c24;font-family:var(--font-instrument-serif),Georgia,serif;font-size:42px;line-height:1}
+.home-preview-copy{margin:14px 0 26px;color:#68746b;font-size:12px;line-height:1.8;max-width:360px}
+.home-preview-link{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:15px;border-top:1px solid #d5d5ca;color:#075b43;font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.home-preview-link span{font-size:17px;transition:transform .3s}
+.home-preview-link:hover span{transform:translate(4px,-4px)}
+@media(max-width:900px){.home-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-explore-head{grid-template-columns:1fr .8fr;gap:24px}}
+@media(max-width:600px){.home-explore{padding:82px 20px}.home-explore-head{grid-template-columns:1fr;gap:18px;margin-bottom:34px}.home-explore-head h2{font-size:clamp(48px,13vw,70px)}.home-explore-intro{font-size:13px}.home-preview-grid{grid-template-columns:1fr;gap:10px}.home-preview-card{min-height:235px;padding:22px}.home-preview-card h3{font-size:38px}.home-preview-kicker{margin-top:24px}}
+/* Avatar interaction controls and gesture states */
+.aw-companion-actions{position:absolute;z-index:6;bottom:68px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:min(430px,100%);pointer-events:auto}
+.aw-companion-actions button{border:1px solid #c5a66c66;border-radius:3px;padding:9px 11px;background:#f2eee7ed;color:#174c3d;font:800 8px var(--font-ibm-plex-mono),monospace;letter-spacing:.09em;transition:background .25s,color .25s,transform .25s}
+.aw-companion-actions button:hover,.aw-companion-actions button.active{background:#075b43;color:#fff;transform:translateY(-2px)}
+.aw-companion-person{transition:transform .65s cubic-bezier(.16,1,.3,1),filter .5s;will-change:transform}
+.aw-companion-person.gesture-present{animation:aw-present 4s ease-in-out infinite!important}
+.aw-companion-person.gesture-welcome{animation:aw-wave 1.3s ease-in-out infinite!important}
+.aw-companion-person.gesture-point{animation:aw-gesture 1.7s ease-in-out infinite!important}
+.aw-companion-person.gesture-hologram{animation:aw-hologram 2.2s ease-in-out infinite!important}
+.aw-companion-person.gesture-turn{animation:aw-turn 2.4s ease-in-out 1!important}
+@keyframes aw-present{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-1deg)}}
+@keyframes aw-wave{0%,100%{transform:translateY(0) rotate(-1deg)}35%{transform:translateY(-12px) rotate(2deg)}65%{transform:translateY(-5px) rotate(-2deg)}}
+@keyframes aw-gesture{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(9px) rotate(1.5deg)}}
+@keyframes aw-hologram{0%,100%{filter:drop-shadow(0 0 0 #0b8b6b)}50%{filter:drop-shadow(0 0 24px #0b8b6b) hue-rotate(12deg)}}
+@keyframes aw-turn{0%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(180deg)}100%{transform:perspective(900px) rotateY(360deg)}}
+.aw-companion-name{bottom:112px!important}
+@media(max-width:767px){.aw-companion-actions{bottom:60px;width:96%;gap:4px}.aw-companion-actions button{font-size:7px;padding:8px 9px}.aw-companion-name{bottom:105px!important}.aw-companion-controls{bottom:8px!important}}
+@media(prefers-reduced-motion:reduce){.aw-companion-person,.aw-companion-person.gesture-present,.aw-companion-person.gesture-welcome,.aw-companion-person.gesture-point,.aw-companion-person.gesture-hologram,.aw-companion-person.gesture-turn{animation:none!important}}
