@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { SECTION, COUNTRIES as COUNTRY_LIST } from "@/app/contact/content";
-import { useGeoDialCode } from "@/hooks/useGeoDialCode";
 import GradientBlinds from "@/components/GradientBlinds";
 
 const boxInput =
@@ -14,10 +13,9 @@ export default function ContactPage() {
   const [contactType, setContactType] = useState("email");
   const [selectedCC, setSelectedCC] = useState(COUNTRY_LIST[0]);
   const [showCCPicker, setShowCCPicker] = useState(false);
-  const geoCode = useGeoDialCode();
-  useEffect(() => { if (geoCode) setSelectedCC(geoCode); }, [geoCode]);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [status, setStatus] = useState("idle");
+  const [honeypot, setHoneypot] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
   const handleContactChange = (e) => {
@@ -48,7 +46,7 @@ export default function ContactPage() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.contact, message: form.reason }),
+        body: JSON.stringify({ name: form.name, email: form.contact, message: form.reason, website: honeypot }),
       });
       if (res.ok) {
         setStatus("sent");
@@ -132,6 +130,8 @@ export default function ContactPage() {
                 className={boxInput}
                 type="text"
                 placeholder="Your full name"
+                maxLength={80}
+                autoComplete="name"
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -171,6 +171,8 @@ export default function ContactPage() {
                   className={boxInput}
                   type="email"
                   placeholder="email@example.com"
+                  maxLength={254}
+                  autoComplete="email"
                   required
                   value={form.contact}
                   onChange={handleContactChange}
@@ -230,6 +232,7 @@ export default function ContactPage() {
                 suppressHydrationWarning
                 className={boxInput + " resize-none"}
                 rows={4}
+                maxLength={3000}
                 placeholder="Tell me what you're working on…"
                 required
                 value={form.reason}
@@ -238,11 +241,11 @@ export default function ContactPage() {
             </div>
 
             {status === "error" && (
-              <p className="text-red-400 text-sm">{errorMsg || "Something went wrong. Please try again."}</p>
+              <p role="alert" className="text-red-400 text-sm">{errorMsg || "Something went wrong. Please try again."}</p>
             )}
 
             {status === "sent" ? (
-              <p className="cp-btn text-[#ff6b1a] text-sm uppercase tracking-widest font-bold">
+              <p role="status" className="cp-btn text-[#ff6b1a] text-sm uppercase tracking-widest font-bold">
                 Message sent — I'll be in touch!
               </p>
             ) : (
