@@ -30,7 +30,7 @@ export async function POST(request) {
     const message = typeof body?.message === "string" ? body.message.trim() : "";
     if (!message || message.length > 1200) return Response.json({ error: "Please enter a question under 1,200 characters." }, { status: 400 });
 
-    const openAiKey = process.env.OPENAI_API_KEY;
+    const openAiKey = process.env.OPENAI_API_KEY || process.env.apikey;
     const gatewayKey = process.env.AI_GATEWAY_API_KEY;
     const key = openAiKey || gatewayKey;
     if (!key) return Response.json({ error: "The AI service is not connected yet. Add OPENAI_API_KEY or AI_GATEWAY_API_KEY in the Vercel project environment variables.", code: "AI_NOT_CONFIGURED" }, { status: 503 });
