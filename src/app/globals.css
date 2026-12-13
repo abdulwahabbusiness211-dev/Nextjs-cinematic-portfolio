@@ -2,7 +2,8 @@
 
 @theme {
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
+  --font-serif: var(--font-instrument-serif);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
 :root {
@@ -45,7 +46,7 @@ html::-webkit-scrollbar { display: none; }
 
 /* ── Ghost serif — Playfair italic outline, zero fill ──────────── */
 .ghost {
-  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-family: var(--font-instrument-serif), "Playfair Display", serif;
   font-style: italic;
   font-weight: 400;
   color: transparent;
@@ -592,3 +593,10 @@ html::-webkit-scrollbar { display: none; }
 .aw-companion-person,.aw-companion-person.gesture-present,.aw-companion-person.gesture-welcome,.aw-companion-person.gesture-point,.aw-companion-person.gesture-listen{animation:none!important;transform:none!important;transition:none!important;will-change:auto!important}
 .aw-companion-person img{animation:none!important;transform:none!important;transition:none!important}
 .aw-companion-hand{display:none!important;animation:none!important}
+
+
+/* Obsidian editorial type utilities */
+.editorial-display{font-family:var(--font-instrument-serif),Georgia,serif;font-weight:400;letter-spacing:-.045em}
+.editorial-meta{font-family:var(--font-ibm-plex-mono),monospace;letter-spacing:.12em;text-transform:uppercase}
+:focus-visible{outline:2px solid #ff6b1a;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
