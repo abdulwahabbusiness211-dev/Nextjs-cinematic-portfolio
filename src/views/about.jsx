@@ -75,6 +75,8 @@ export default function AboutPage() {
             avatarUrl="/aw-avatar.svg"
             miniAvatarUrl="/aw-avatar.svg"
             showUserInfo={true}
+            status="Student · Building"
+            contactText="Get in touch"
             enableTilt={false}
             enableMobileTilt={false}
             onContactClick={() => router.push("/contact")}
@@ -147,6 +149,8 @@ export default function AboutPage() {
               avatarUrl="/aw-avatar.svg"
               miniAvatarUrl="/aw-avatar.svg"
               showUserInfo={true}
+              status="Student · Building"
+              contactText="Get in touch"
               enableTilt={true}
               enableMobileTilt={false}
               onContactClick={() => router.push("/contact")}
