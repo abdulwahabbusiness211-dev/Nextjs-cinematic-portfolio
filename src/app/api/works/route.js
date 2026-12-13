@@ -20,6 +20,7 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const admin = await isAdmin();
   const category = searchParams.get('category');
+  if (!supabase) return NextResponse.json([]);
 
   let query = supabase
     .from('works')
@@ -48,6 +49,8 @@ export async function POST(request) {
     console.error('[POST /api/works] Unauthorized — no valid admin_token cookie');
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+
+  if (!supabase) return NextResponse.json({ error: 'Database is not configured.' }, { status: 503 });
 
   const body = await request.json();
   console.log('[POST /api/works] Inserting:', body.title);
