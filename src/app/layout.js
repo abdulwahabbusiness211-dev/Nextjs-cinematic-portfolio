@@ -1,20 +1,15 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import TrackVisit from "@/components/TrackVisit";
 import { Analytics } from "@vercel/analytics/next";
-import NewsletterPopup from "@/components/NewsletterPopup";
 import PageTransition from "@/components/PageTransition";
 import CursorSpotlight from "@/components/CursorSpotlight";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
-  display: "swap"
-});
+const instrumentSerif = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument-serif", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-ibm-plex-mono", display: "swap" });
 
-const BASE = "https://abdulwahab-portfolio.vercel.app";
+const BASE = "https://abdulwahab-portfolio-aw.vercel.app";
 
 export const viewport = {
   themeColor: "#ff6b1a",
@@ -110,7 +105,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} ${mono.variable}`}>
       <head>
         {/* ── Resource hints ── */}
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
@@ -145,7 +140,6 @@ export default function RootLayout({ children }) {
         <div className="bottom-blur" aria-hidden="true" />
         {children}
         <Analytics />
-        <NewsletterPopup />
       </body>
     </html>
   );
