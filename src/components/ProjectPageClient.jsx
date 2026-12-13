@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import gsap from "gsap";
-import PageShell from "../../../components/PageShell";
+import PageShell from "@/components/PageShell";
 
 const LOCAL_PROJECTS = {
   "velora": {
