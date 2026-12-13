@@ -17,6 +17,7 @@ export default function Contact({ standalone = false }) {
   const [showCCPicker, setShowCCPicker] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState('');
   const [status, setStatus] = useState('idle');
+  const [honeypot, setHoneypot] = useState('');
 
   // Determine if the contact field looks like an email or a phone
   const handleContactChange = (e) => {
@@ -51,7 +52,7 @@ export default function Contact({ standalone = false }) {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: form.name, email: form.contact, message: form.reason }),
+        body: JSON.stringify({ name: form.name, email: form.contact, message: form.reason, website: honeypot }),
       });
       setStatus(res.ok ? 'sent' : 'error');
       if (res.ok) { setForm({ name: '', contact: '', reason: '' }); setPhoneNumber(''); }
@@ -109,6 +110,7 @@ export default function Contact({ standalone = false }) {
             className="flex flex-col gap-5"
             aria-label="Contact form"
           >
+            <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="home-contact-website">Leave this field empty</label><input id="home-contact-website" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></div>
             {/* Name */}
             <div className="flex flex-col gap-1.5">
               <span className="text-[10px] text-white/30 tracking-[0.3em] uppercase">Name</span>
@@ -117,6 +119,8 @@ export default function Contact({ standalone = false }) {
                 className={boxInput}
                 type="text"
                 placeholder="Your full name"
+                maxLength={80}
+                autoComplete="name"
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -160,6 +164,8 @@ export default function Contact({ standalone = false }) {
                   className={boxInput}
                   type="email"
                   placeholder="email@example.com"
+                  maxLength={254}
+                  autoComplete="email"
                   required
                   value={form.contact}
                   onChange={handleContactChange}
@@ -223,6 +229,7 @@ export default function Contact({ standalone = false }) {
                 suppressHydrationWarning
                 className={boxInput + " resize-none"}
                 rows={4}
+                maxLength={3000}
                 placeholder="Tell me what you're working on…"
                 required
                 value={form.reason}
@@ -231,11 +238,11 @@ export default function Contact({ standalone = false }) {
             </div>
 
             {status === 'error' && (
-              <p className="text-red-400 text-sm">Something went wrong. Please try again.</p>
+              <p role="alert" className="text-red-400 text-sm">Something went wrong. Please try again.</p>
             )}
 
             {status === 'sent' ? (
-              <p className="contact-btn text-[#ff6b1a] text-sm uppercase tracking-widest font-bold">
+              <p role="status" className="contact-btn text-[#ff6b1a] text-sm uppercase tracking-widest font-bold">
                 Message sent — I'll be in touch!
               </p>
             ) : (
