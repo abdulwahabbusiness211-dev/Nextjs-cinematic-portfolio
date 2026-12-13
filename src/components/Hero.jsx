@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BlurText from "./BlurText";
@@ -60,14 +61,15 @@ export default function Hero() {
 
         <h1
           aria-label="Hi, I'm Abdul Wahab"
-          className="relative z-10 mb-8 w-full max-w-full whitespace-nowrap font-black uppercase leading-none tracking-[-0.075em] text-white"
-          style={{ fontSize: "clamp(1.55rem, 8.15vw, 8rem)" }}
+          className="relative z-10 mb-7 w-full max-w-full editorial-display uppercase leading-[0.86] tracking-[-0.065em] text-white"
+          style={{ fontSize: "clamp(2.8rem, 9vw, 8.8rem)" }}
         >
-          {"HI, I'M ABDUL WAHAB".split("").map((char, index) => (
-            <span key={index} className="hero-letter inline-block">
-              {char === " " ? "\u00A0" : char}
-            </span>
-          ))}
+          <span className="block">{"HI, I'M".split("").map((char, index) => (
+            <span key={index} className="hero-letter inline-block">{char === " " ? "\\u00A0" : char}</span>
+          ))}</span>
+          <span className="block text-[#f2eee7]">{"ABDUL WAHAB".split("").map((char, index) => (
+            <span key={index} className="hero-letter inline-block">{char === " " ? "\\u00A0" : char}</span>
+          ))}</span>
         </h1>
 
         <div className="max-w-lg hero-sub flex flex-col gap-6">
@@ -96,8 +98,16 @@ export default function Hero() {
             className="text-xs md:text-sm text-white/30 font-light leading-relaxed"
           />
 
-          <p className="mt-8 text-[10px] text-white/40 tracking-[0.4em] uppercase font-medium">
-            Explore ↓
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link href="/projects" className="inline-flex items-center gap-3 rounded-full bg-[#ff6b1a] px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.2em] text-black transition-colors duration-300 hover:bg-[#f2eee7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6b1a]">
+              Explore my work <span aria-hidden="true">↗</span>
+            </Link>
+            <Link href="/contact" className="inline-flex items-center gap-3 rounded-full border border-white/20 px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 transition-colors duration-300 hover:border-[#ff6b1a] hover:text-[#ff6b1a]">
+              Let's connect <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <p className="mt-6 flex items-center gap-2 text-[9px] text-white/35 tracking-[0.2em] uppercase font-medium">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ff6b1a]" /> Currently learning, building & improving
           </p>
         </div>
       </div>
