@@ -43,6 +43,7 @@ export default function Work() {
   const ref = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray(".work-project").forEach((item, index) => {
         gsap.fromTo(item, { y: 48, opacity: 0 }, {
