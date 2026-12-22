@@ -1,8 +1,7 @@
 "use client";
 
-import { Suspense, useRef } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float } from "@react-three/drei";
 import * as THREE from "three";
 
 function KineticForm() {
@@ -10,24 +9,33 @@ function KineticForm() {
   const inner = useRef(null);
   const ringA = useRef(null);
   const ringB = useRef(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-  useFrame(({ pointer }, delta) => {
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
+
+  useFrame(({ pointer, clock }, delta) => {
     if (!root.current) return;
     const damp = 1 - Math.exp(-delta * 2.8);
     root.current.rotation.x = THREE.MathUtils.lerp(root.current.rotation.x, pointer.y * 0.24, damp);
-    root.current.rotation.y = THREE.MathUtils.lerp(root.current.rotation.y, pointer.x * 0.34, damp);
-    if (inner.current) {
+    const idleDrift = reducedMotion ? 0 : Math.sin(clock.elapsedTime * 0.28) * 0.08;
+    root.current.rotation.y = THREE.MathUtils.lerp(root.current.rotation.y, pointer.x * 0.34 + idleDrift, damp);
+    if (!reducedMotion && inner.current) {
       inner.current.rotation.x += delta * 0.16;
       inner.current.rotation.y += delta * 0.24;
     }
-    if (ringA.current) ringA.current.rotation.z += delta * 0.12;
-    if (ringB.current) ringB.current.rotation.x -= delta * 0.09;
+    if (!reducedMotion && ringA.current) ringA.current.rotation.z += delta * 0.12;
+    if (!reducedMotion && ringB.current) ringB.current.rotation.x -= delta * 0.09;
   });
 
   return (
     <group ref={root}>
-      <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.16}>
-        <group ref={inner}>
+      <group ref={inner}>
           <mesh>
             <icosahedronGeometry args={[0.82, 1]} />
             <meshStandardMaterial color="#ff6b1a" metalness={0.82} roughness={0.22} emissive="#5b1d06" emissiveIntensity={0.42} />
@@ -61,7 +69,6 @@ function KineticForm() {
           <boxGeometry args={[0.08, 0.5, 0.08]} />
           <meshStandardMaterial color="#ff6b1a" metalness={0.7} roughness={0.25} />
         </mesh>
-      </Float>
     </group>
   );
 }
