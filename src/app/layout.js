@@ -1,9 +1,11 @@
 import { Inter, Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import "./portfolio-theme.css";
 import TrackVisit from "@/components/TrackVisit";
 import { Analytics } from "@vercel/analytics/next";
 import PageTransition from "@/components/PageTransition";
 import CursorSpotlight from "@/components/CursorSpotlight";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument-serif", display: "swap" });
@@ -136,6 +138,7 @@ export default function RootLayout({ children }) {
       <body>
         <PageTransition />
         <CursorSpotlight />
+        <ThemeToggle />
         <TrackVisit />
         <div className="bottom-blur" aria-hidden="true" />
         {children}
