@@ -4,6 +4,7 @@ import TrackVisit from "@/components/TrackVisit";
 import { Analytics } from "@vercel/analytics/next";
 import PageTransition from "@/components/PageTransition";
 import CursorSpotlight from "@/components/CursorSpotlight";
+import AWAssistant from "@/components/AWAssistant";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument-serif", display: "swap" });
@@ -139,6 +140,7 @@ export default function RootLayout({ children }) {
         <TrackVisit />
         <div className="bottom-blur" aria-hidden="true" />
         {children}
+        <AWAssistant />
         <Analytics />
       </body>
     </html>
