@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BlurText from "./BlurText";
-import AWAssistant from "./AWAssistant";
 
 const InteractiveSculpture = dynamic(() => import("./InteractiveSculpture"), { ssr: false });
 gsap.registerPlugin(ScrollTrigger);
@@ -62,7 +61,6 @@ export default function Hero() {
           <p className="mt-6 flex items-center gap-2 text-[9px] text-white/35 tracking-[0.2em] uppercase font-medium"><span className="h-1.5 w-1.5 rounded-full bg-[#ff6b1a]" /> Currently learning, building & improving</p>
         </div>
       </div>
-      <AWAssistant />
     </section>
   );
 }
