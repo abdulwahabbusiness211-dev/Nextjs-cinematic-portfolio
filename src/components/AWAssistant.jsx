@@ -1,164 +1,128 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 
-const PAGE = {
-  "/": ["Welcome to Abdul's portfolio", "Welcome! I'm AW, your interactive portfolio guide. I'll walk you through the work, explain the ideas, and help you explore. You can ask me in English or Urdu."],
-  "/about": ["About Abdul", "This is the About page. It introduces Abdul Wahab, a student and independent digital creator from Pakistan, his learning journey, interests, and approach to building digital experiences."],
-  "/projects": ["Explore the project archive", "Here you'll find the project archive. I'll guide you through selected concepts and digital initiatives, including VELORA, Summit Roofing, and CDAO 2027. Select any project to explore it."],
-  "/journey": ["The journey so far", "This page follows Abdul's learning journey, from experimenting with digital tools to building websites, exploring product thinking, and developing the CDAO initiative."],
-  "/capabilities": ["Capabilities and tools", "This page outlines Abdul's developing capabilities in web development, interface design, AI-assisted automation, and shipping digital projects."],
-  "/contact": ["Get in touch", "You're on the Contact page. You can use the contact form or email Abdul at abdulwahabbusiness211@gmail.com to discuss a project."]
-};
-function guideFor(path) {
-  if (PAGE[path]) return PAGE[path];
-  if (path?.startsWith("/project/")) return ["Project spotlight", "Let's take a closer look at this project. I'll explain its purpose, design direction, and the thinking behind the experience."];
-  return ["Portfolio guide", "I'm here to help you explore Abdul's portfolio, projects, capabilities, and journey. Ask me a question in English or Urdu."];
-}
-function speechLang(text, preference) {
-  if (preference === "English") return "en-US";
-  if (preference === "Urdu") return "ur-PK";
-  if (/[\u0600-\u06FF]/.test(text) || /\b(acha|achha|hai|hain|aap|apka|apni|mera|meri|mein|mujhe|kya|kaise|kyun|aur|yeh|ye|woh|ko|se|karna|karta|karti|hoon|nahi|nahin|chahiye|batao|samjhao)\b/i.test(text)) return "ur-PK";
-  return "en-US";
-}
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import "./AWAssistant.css";
+
+const QUICK_LINKS = [
+  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Journey", href: "/journey" },
+  { label: "Capabilities", href: "/capabilities" },
+  { label: "Contact", href: "/contact" },
+];
+
 export default function AWAssistant() {
   const pathname = usePathname() || "/";
-  const guide = guideFor(pathname);
-  const [speaking, setSpeaking] = useState(false);
-  const [voiceEnabled, setVoiceEnabled] = useState(true);
-  const [bubble, setBubble] = useState(guide[1]);
-  const [questionOpen, setQuestionOpen] = useState(false);
-  const [question, setQuestion] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [listening, setListening] = useState(false);
+  const [open, setOpen] = useState(false);
   const [language, setLanguage] = useState("Auto");
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
-  const audioUnlocked = useRef(false);
-  const pendingSpeech = useRef("");
-  const recognition = useRef(null);
-  const speakRef = useRef(null);
-
-  const speak = useCallback((text) => {
-    if (!text || !voiceEnabled || !window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    const lang = speechLang(text, language);
-    utterance.lang = lang;
-    utterance.rate = .94;
-    utterance.pitch = 1.02;
-    utterance.onstart = () => setSpeaking(true);
-    utterance.onend = () => { setSpeaking(false); };
-    utterance.onerror = () => { setSpeaking(false); };
-    const voices = window.speechSynthesis.getVoices();
-    const match = voices.find(v => v.lang?.toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang?.toLowerCase().startsWith(lang.slice(0,2)));
-    if (match) utterance.voice = match;
-   
-    window.speechSynthesis.speak(utterance);
-  }, [voiceEnabled, language]);
-  speakRef.current = speak;
+  const [messages, setMessages] = useState([
+    { role: "assistant", content: "Hi! I'm the portfolio guide. Ask me about Abdul's background, projects, skills, or where to explore next. You can write in English or Urdu." }
+  ]);
+  const endRef = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
-    try { setVoiceEnabled(localStorage.getItem("aw-ai-voice-enabled") !== "false"); } catch {}
-    const unlock = () => {
-      audioUnlocked.current = true;
-      if (pendingSpeech.current) { const text = pendingSpeech.current; pendingSpeech.current = ""; speakRef.current?.(text); }
+    if (!open) return;
+    inputRef.current?.focus();
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [open, messages, busy]);
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpen(false);
     };
-    window.addEventListener("pointerdown", unlock, { once: true, capture: true });
-    window.addEventListener("keydown", unlock, { once: true, capture: true });
-    return () => {
-      window.removeEventListener("pointerdown", unlock, true);
-      window.removeEventListener("keydown", unlock, true);
-      recognition.current?.stop?.();
-      window.speechSynthesis?.cancel?.();
-    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  useEffect(() => {
-    setBubble(guide[1]);
-    if (voiceEnabled) {
-      if (audioUnlocked.current) speak(guide[1]);
-      else pendingSpeech.current = guide[1];
-    }
-  }, [pathname, guide[1], voiceEnabled, speak]);
-
-  const ask = async (raw) => {
-    const message = (raw || question).trim();
-    if (!message || busy) return;
-    setBusy(true); setNotice(""); setQuestion("");
-    setBubble("Let me think that through and explain it to you…");
-    if (voiceEnabled) window.speechSynthesis?.cancel?.();
+  const send = async (event) => {
+    event?.preventDefault();
+    const text = input.trim();
+    if (!text || busy) return;
+    const userMessage = language === "Urdu" ? "Please answer in Urdu or Roman Urdu. " + text : text;
+    const nextMessages = [...messages, { role: "user", content: text }];
+    setMessages(nextMessages);
+    setInput("");
+    setBusy(true);
+    setNotice("");
     try {
       const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, page: pathname, history: [] })
+        body: JSON.stringify({
+          message: userMessage,
+          page: pathname,
+          history: messages.slice(-8).map(({ role, content }) => ({ role, content })),
+        }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "The guide couldn't connect right now.");
-      const answer = data.reply || "I don't have an answer for that just yet.";
-      setBubble(answer);
-     
-      if (voiceEnabled) speak(answer);
+      if (!response.ok) throw new Error(data.error || "The assistant is temporarily unavailable.");
+      setMessages((current) => [...current, { role: "assistant", content: data.reply || "I don't have a verified answer for that yet." }]);
     } catch (error) {
-      const fallback = error.message || "Something went wrong. Please try again.";
-      setNotice(fallback); setBubble("I couldn't connect to my answer service just now. You can still explore the page.");
-     
-    } finally { setBusy(false); }
-  };
-
-  const toggleVoice = () => {
-    const next = !voiceEnabled;
-    setVoiceEnabled(next);
-    try { localStorage.setItem("aw-ai-voice-enabled", String(next)); } catch {}
-    if (next) {
-      const line = "Voice guide is on. I'll talk you through the portfolio as you explore.";
-      setBubble(line); speak(line);
-    } else {
-      window.speechSynthesis?.cancel?.(); setSpeaking(false);
+      setNotice(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
     }
   };
 
-  const toggleMic = () => {
-    if (listening) { recognition.current?.stop?.(); setListening(false); return; }
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Recognition) { setNotice("Voice input isn't supported in this browser. Try Chrome."); return; }
-    try {
-      window.speechSynthesis?.cancel?.();
-      const instance = new Recognition();
-      instance.lang = language === "Urdu" ? "ur-PK" : "en-US";
-      if (language === "Auto") setNotice("Voice input is using English. Select Urdu before speaking Urdu.");
-      instance.interimResults = false; instance.continuous = false; instance.maxAlternatives = 1;
-      instance.onstart = () => { setListening(true); setNotice(""); setBubble("I'm listening. Go ahead…"); };
-      instance.onresult = (event) => { const transcript = event.results?.[0]?.[0]?.transcript; if (transcript) ask(transcript); };
-      instance.onerror = (event) => { setListening(false); if (event.error !== "aborted") setNotice(event.error === "not-allowed" ? "Please allow microphone access." : "I couldn't hear that clearly. Try again."); };
-      instance.onend = () => { setListening(false); };
-      recognition.current = instance; instance.start();
-    } catch { setListening(false); setNotice("Couldn't start the microphone. Check browser permissions."); }
-  };
+  return (
+    <div className="aw-sidebot">
+      {open && (
+        <section className="aw-sidebot-panel" role="dialog" aria-modal="false" aria-label="Ask the portfolio assistant">
+          <header className="aw-sidebot-header">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="aw-sidebot-mark">AW<span>.</span></span>
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-white/45">Portfolio assistant</p>
+                <h2 className="text-sm font-semibold text-white">Ask me anything</h2>
+              </div>
+            </div>
+            <button type="button" className="aw-sidebot-close" onClick={() => setOpen(false)} aria-label="Close assistant">×</button>
+          </header>
 
-  return <div className="aw-hero-companion" aria-label="Abdul Wahab interactive portfolio guide">
-    <div className="aw-companion-scene">
-      <div className="aw-companion-glow"/>
-      <div className="aw-companion-speech" role="status">
-        <span className="aw-guide-eyebrow"><i/> AW · YOUR PORTFOLIO GUIDE</span>
-        <strong>{busy ? "One moment…" : guide[0]}</strong>
-        <p>{bubble}</p>
-        {notice && <small>{notice}</small>}
-      </div>
-      <div className={"aw-companion-person" + (speaking ? " is-speaking" : "")}>
-        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NCCMaXhHpFKisjWuFWCRhnLWpQ/88aa5cf4-c63d-4d9a-a573-8d69ec40cea9.png" alt="Portrait of Abdul Wahab in a black suit and glasses" />
-      </div>
-      <div className="aw-companion-controls">
-        <button type="button" onClick={() => setQuestionOpen(v => !v)} aria-expanded={questionOpen}>ASK AW</button>
-        <button type="button" className={listening ? "active" : ""} onClick={toggleMic} aria-label={listening ? "Stop listening" : "Ask by voice"}>{listening ? "■" : "◉"}</button>
-        <button type="button" className={voiceEnabled ? "active" : ""} onClick={toggleVoice}>{voiceEnabled ? "VOICE ON" : "VOICE OFF"}</button>
-        <select value={language} onChange={e => setLanguage(e.target.value)} aria-label="Guide language"><option>Auto</option><option>English</option><option>Urdu</option></select>
-      </div>
-      {questionOpen && <form className="aw-companion-question" onSubmit={e => { e.preventDefault(); ask(); }}>
-        <input value={question} onChange={e => setQuestion(e.target.value)} placeholder="Ask about this page…" maxLength={1000} aria-label="Ask AW a question"/>
-        <button type="submit" disabled={!question.trim() || busy}>SEND ↗</button>
-      </form>}
-      <span className="aw-companion-name">ABDUL WAHAB <i/></span>
+          <div className="aw-sidebot-links" aria-label="Portfolio pages">
+            {QUICK_LINKS.map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}<span>↗</span></Link>
+            ))}
+          </div>
+
+          <div className="aw-sidebot-messages" aria-live="polite">
+            {messages.map((message, index) => (
+              <div key={index} className={message.role === "user" ? "aw-sidebot-message is-user" : "aw-sidebot-message"}>
+                {message.content}
+              </div>
+            ))}
+            {busy && <div className="aw-sidebot-message is-loading"><span /> <span /> <span /></div>}
+            {notice && <p className="aw-sidebot-error">{notice}</p>}
+            <div ref={endRef} />
+          </div>
+
+          <form className="aw-sidebot-form" onSubmit={send}>
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-white/35">English · Urdu</span>
+              <select value={language} onChange={(event) => setLanguage(event.target.value)} aria-label="Response language">
+                <option>Auto</option><option>English</option><option>Urdu</option>
+              </select>
+            </div>
+            <div className="flex items-center gap-2">
+              <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask about a project…" maxLength={1000} aria-label="Your question" />
+              <button type="submit" disabled={!input.trim() || busy} aria-label="Send question">↗</button>
+            </div>
+            <p className="mt-2 text-[8px] leading-relaxed text-white/25">Answers are based on the information available on this portfolio.</p>
+          </form>
+        </section>
+      )}
+
+      <button type="button" className={"aw-sidebot-launcher" + (open ? " is-open" : "")} onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Close portfolio assistant" : "Open portfolio assistant"}>
+        <span className="aw-sidebot-launcher-ring" />
+        <span className="aw-sidebot-launcher-text">AW<span>.</span></span>
+        <span className="aw-sidebot-online" />
+      </button>
     </div>
-  </div>
+  );
 }
