@@ -88,9 +88,9 @@ export default function AboutPage() {
             <div className="absolute left-[17px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#ff6b1a]/80 via-white/15 to-transparent" />
             <div className="space-y-6 md:space-y-10">
               {chapters.map((chapter, index) => (
-                <article key={chapter.number} className={"about-chapter relative grid grid-cols-[36px_1fr] md:grid-cols-2 gap-5 md:gap-14 items-start " + (index % 2 ? "md:[&>div:first-of-type]:col-start-2 md:[&>div:first-of-type]:row-start-1" : "")}>
-                  <span className="relative z-10 mt-7 ml-[10px] h-3.5 w-3.5 rounded-full border-2 border-[#ff6b1a] bg-[#080808] shadow-[0_0_22px_#ff6b1a70] md:absolute md:left-1/2 md:ml-[-7px]" />
-                  <div className={"group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-6 md:p-9 transition-all duration-500 hover:-translate-y-1 hover:border-[#ff6b1a]/45 hover:bg-[#ff6b1a]/[0.045] [transform-style:preserve-3d] " + (index % 2 ? "md:col-start-1 md:row-start-1 md:text-right" : "md:col-start-2")}>
+                <article key={chapter.number} className="about-chapter relative grid grid-cols-[36px_1fr] md:grid-cols-[1fr_80px_1fr] gap-5 md:gap-7 items-start">
+                  <span className="relative z-10 mt-7 ml-[10px] h-3.5 w-3.5 rounded-full border-2 border-[#ff6b1a] bg-[#080808] shadow-[0_0_22px_#ff6b1a70] md:col-start-2 md:row-start-1 md:justify-self-center md:ml-0" />
+                  <div className={"group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-6 md:p-9 transition-all duration-500 hover:-translate-y-1 hover:border-[#ff6b1a]/45 hover:bg-[#ff6b1a]/[0.045] [transform-style:preserve-3d] md:row-start-1 " + (index % 2 ? "md:col-start-1 md:text-right" : "md:col-start-3")}>
                     <div className="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(circle_at_85%_15%,rgba(255,107,26,.12),transparent_45%)]" />
                     <div className="relative">
                       <p className="text-[9px] uppercase tracking-[0.32em] text-[#ff6b1a]">{chapter.number} / {chapter.eyebrow}</p>
@@ -98,7 +98,6 @@ export default function AboutPage() {
                       <p className="mt-4 text-sm leading-[1.85] text-white/50">{parsed(chapter.copy)}</p>
                     </div>
                   </div>
-                  {index % 2 === 0 ? <div className="hidden md:block" /> : null}
                 </article>
               ))}
             </div>
